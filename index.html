@@ -1748,6 +1748,7 @@
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script src="sync.js"></script>
+<script src="hadir.js"></script>
 <script>
 const EMBEDDED_KOP_IMAGE = null;
 const SIDEBAR_TAB_KEY = 'rapor_sidebar_tab_v1';
@@ -2631,6 +2632,7 @@ function renderStudentListOnly() {
     renderedCount++;
     const div = document.createElement('div');
     div.className = 'student-item' + (idx === appState.activeIndex ? ' active' : '');
+    div.dataset.id = st.id || '';
 
     const numEl = document.createElement('span');
     numEl.className = 'student-num';

@@ -100,5 +100,45 @@ revoke execute on function public.data_ortu(uuid), public.simpan_ortu(uuid, text
 grant execute on function public.data_ortu(uuid), public.simpan_ortu(uuid, text, jsonb) to anon, authenticated;
 grant execute on function public.simpan_input_guru(text, text, jsonb) to authenticated;
 
+-- Hak akses tabel. RLS tetap membatasi: hanya email yang ada di tabel guru.
+grant usage on schema public to anon, authenticated;
+revoke all on public.guru, public.rapor, public.link_ortu, public.rapor_riwayat from anon, authenticated;
+grant select, insert, update, delete on public.rapor, public.link_ortu to authenticated;
+grant select on public.rapor_riwayat to authenticated;
+
+-- Penanda guru online. Jalankan sekali di Supabase > SQL Editor (aman diulang).
+create table if not exists public.kehadiran (
+  email text primary key,
+  siswa_id text,
+  triwulan text,
+  mengedit boolean not null default false,
+  terlihat timestamptz not null default now()
+);
+-- Tabel hanya bisa diakses lewat fungsi di bawah
+alter table public.kehadiran enable row level security;
+revoke all on public.kehadiran from anon, authenticated;
+
+-- Laporkan posisi saya, lalu kembalikan guru lain yang aktif 20 detik terakhir
+create or replace function public.hadir(p_siswa text, p_tw text, p_edit boolean)
+returns table (nama text, siswa_id text, triwulan text, mengedit boolean)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+declare saya text := lower(auth.jwt() ->> 'email');
+begin
+  if not is_guru() then raise exception 'Bukan guru'; end if;
+  insert into kehadiran (email, siswa_id, triwulan, mengedit, terlihat)
+  values (saya, p_siswa, p_tw, p_edit, now())
+  on conflict (email) do update
+    set siswa_id = excluded.siswa_id, triwulan = excluded.triwulan,
+        mengedit = excluded.mengedit, terlihat = now();
+  return query
+    select coalesce(nullif(g.nama, ''), split_part(k.email, '@', 1)), k.siswa_id, k.triwulan, k.mengedit
+    from kehadiran k join guru g on g.email = k.email
+    where k.email <> saya and k.terlihat > now() - interval '20 seconds'
+    order by 1;
+end $$;
+revoke execute on function public.hadir(text, text, boolean) from public, anon;
+grant execute on function public.hadir(text, text, boolean) to authenticated;
+
 -- DAFTARKAN GURU: ganti emailnya, hapus tanda "--", lalu jalankan.
 -- insert into public.guru (email, nama) values ('guru1@sekolah.sch.id', 'Guru Satu'), ('guru2@sekolah.sch.id', 'Guru Dua');
