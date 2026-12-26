@@ -1,0 +1,4 @@
+# Jangan pernah commit data siswa
+data_rapor/
+Data_Rapor*.json
+Data_Siswa*.csv

@@ -612,19 +612,15 @@
       <div class="brand-logo">S2</div>
       <div class="brand-text">
         <h1>Presentasi Perkembangan Diri — Kelas 2 SD</h1>
-        <p>SD Khalimul Khasan 1 Bilingual School • Terhubung ke Rapor PC (Read-Only)</p>
+        <p>SD Khalimul Khasan 1 Bilingual School • Terhubung ke database sekolah</p>
       </div>
     </div>
 
     <div class="top-actions">
-      <button type="button" class="btn btn-emerald guru-only" onclick="pullFromRaporServer()" title="Tarik data nilai & refleksi terbaru dari api_rapor.php tanpa mengubah file rapor asli">
-        ↻ Tarik Data Rapor (PC)
-      </button>
-      <label class="btn btn-ghost guru-only" style="cursor:pointer;" title="Impor file JSON hasil Backup dari menu Alat di index.html">
-        ⤒ Impor JSON Rapor
-        <input type="file" accept=".json" style="display:none;" onchange="importRaporJSON(event)">
-      </label>
-      <button type="button" class="btn btn-ghost guru-only" onclick="openOnlineConfig()">☁ Online</button>
+      <select id="pilihTw" class="btn btn-ghost" onchange="muatData()" aria-label="Triwulan">
+        <option value="">Triwulan</option><option value="I">Triwulan I</option><option value="II">Triwulan II</option><option value="III">Triwulan III</option><option value="IV">Triwulan IV</option>
+      </select>
+      <button type="button" class="btn btn-emerald" onclick="muatData()">↻ Segarkan</button>
       <button type="button" class="btn btn-emerald guru-only" onclick="copyParentLink()">🔗 Link Ortu</button>
       <button type="button" class="btn btn-amber" onclick="openStageMode()">
         ▶ Mode Presentasi
@@ -643,7 +639,7 @@
   <!-- SIDEBAR DAFTAR MURID -->
   <aside class="card sidebar no-print">
     <div id="syncStatus" class="sb-status">
-      Siap! Klik <strong>Tarik Data Rapor (PC)</strong> saat dibuka di folder XAMPP yang sama dengan <code>index.html</code>, atau gunakan <strong>Impor JSON Rapor</strong>.
+      Memuat data...
     </div>
     <input type="text" id="searchInput" class="search-input" placeholder="Cari nama atau NIS murid..." oninput="renderStudentList()">
     <div id="studentList" class="student-list"></div>
@@ -678,7 +674,7 @@
   <div class="stage-top">
     <div class="stage-progress" id="stageProgress">Slide 1 / 6</div>
     <div style="display:flex; gap:8px;">
-      <span class="stage-progress" id="stageStudentLabel">ADIBA</span>
+      <span class="stage-progress" id="stageStudentLabel">-</span>
       <button type="button" class="btn btn-ghost" onclick="closeStageMode()">✕ Tutup</button>
     </div>
   </div>
@@ -690,24 +686,12 @@
 </div>
 
 
-<div class="online-modal" id="onlineModal">
-  <div class="online-box">
-    <h3>☁ Pengaturan Online (Google Sheets / Hosting)</h3>
-    <p>Tempelkan <strong>URL Web App Google Apps Script</strong> agar isian murid &amp; orang tua bisa dikirim dari mana saja secara online dan tersimpan terpusat.</p>
-    <div class="field" style="margin-bottom:12px;">
-      <label>URL API Online (Apps Script / Server):</label>
-      <input type="url" id="onlineUrlInput" placeholder="https://script.google.com/macros/s/..../exec">
-    </div>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="closeOnlineConfig()">Tutup</button>
-      <button type="button" class="btn btn-primary" onclick="saveOnlineConfig()">Simpan &amp; Aktifkan</button>
-    </div>
-  </div>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
 <script>
 const SLC_STORAGE_KEY = 'slc_kk1_pres_v1';
-const API_URL = 'api_rapor.php';
+const TOKEN_ORTU = new URLSearchParams(location.search).get('t');
 
 const INDICATORS_META = {
   RP: { label: 'Rentang Perhatian', group: 'kelas' },
@@ -752,14 +736,7 @@ let state = {
   activeTab: 'murid',
   themeIdx: 0,
   students: [
-    {
-      name: 'ADIBA SHAKILA RAHMANIA',
-      nis: '202560001',
-      classOverride: '',
-      scores: { RP:'B', PI:'A', RM:'A', PM:'B', KR:'B', KI:'B', EM:'B', SH:'B', MO:'B', KS:'A', KT:'B', MK:'B', MH:'A', RE_PSI:'B', KK:'B', OT:'B', LD:'C', AT:'B', KO:'C', AQ:'B', AK:'B', IB:'B', KD:'B', SB:'B', UQ:'B', IN:'B', EX:'B', OB:'B', RE_EXP:'B', SO:'B', FA:'B', PH:'B' },
-      refleksi: 'Ananda menunjukkan pencapaian yang sangat membanggakan dalam memahami instruksi, daya ingat, kesabaran, serta kerapian motorik halus.',
-      saran: 'Ayah dan Bunda dapat melatih keberanian bercerita dan memimpin kegiatan kecil di rumah.'
-    }
+    { name: 'Memuat...', nis: '', classOverride: '', scores: {}, refleksi: '', saran: '' }
   ],
   inputs: {} // keyed by NIS or name: { murid: {...}, ortu: {...}, agamaCatatan: '' }
 };
@@ -796,7 +773,7 @@ function toggleOrtuCheck(listKey, itemText, isChecked) {
     inp.ortu[listKey] = inp.ortu[listKey].filter(x => x !== itemText);
   }
   saveLocal();
-  if (state.isOnlineMode) saveOnlineDebounced();
+  saveOnlineDebounced();
 }
 
 function renderChecklistGroup(title, listKey, selectedArr) {
@@ -866,7 +843,7 @@ function toggleMuridCheck(listKey, itemText, isChecked) {
     inp.murid[listKey] = inp.murid[listKey].filter(x => x !== itemText);
   }
   saveLocal();
-  if (state.isOnlineMode) saveOnlineDebounced();
+  saveOnlineDebounced();
 }
 
 function renderMuridChecklistGroup(title, listKey, selectedArr) {
@@ -932,7 +909,6 @@ function getInput(st) {
 function saveLocal() {
   try {
     localStorage.setItem(SLC_STORAGE_KEY, JSON.stringify({
-      inputs: state.inputs,
       activeIndex: state.activeIndex,
       activeTab: state.activeTab,
       themeIdx: state.themeIdx
@@ -945,7 +921,6 @@ function loadLocal() {
     const raw = localStorage.getItem(SLC_STORAGE_KEY);
     if (!raw) return;
     const saved = JSON.parse(raw);
-    if (saved.inputs) state.inputs = saved.inputs;
     if (typeof saved.themeIdx === 'number') {
       state.themeIdx = saved.themeIdx;
       applyTheme();
@@ -970,56 +945,45 @@ function setStatus(msg, isErr = false) {
   el.classList.toggle('err', isErr);
 }
 
-function applyRaporData(raporState, sourceName) {
-  if (!raporState || !Array.isArray(raporState.students) || raporState.students.length === 0) {
-    setStatus('Data rapor tidak ditemukan atau daftar siswa kosong.', true);
-    return;
-  }
-  state.students = raporState.students.map(s => ({
-    name: s.name || 'TANPA NAMA',
-    nis: s.nis || '',
-    classOverride: s.classOverride || '',
-    scores: s.scores || {},
-    refleksi: s.refleksi || '',
-    saran: s.saran || ''
-  }));
-  state.activeTriwulan = raporState.activeTriwulan || 'II';
-  state.className = (raporState.config && raporState.config.className) ? raporState.config.className : state.className;
-  state.sourceLabel = sourceName;
-  state.activeIndex = 0;
+function applyRaporData(raporState) {
+  state.students = raporState.students;
+  state.activeTriwulan = raporState.activeTriwulan;
+  state.className = raporState.className || state.className;
+  state.sourceLabel = 'Database sekolah';
+  state.inputs = {};
+  state.students.forEach(st => {
+    const kosong = getInput(st), isi = st.input || {};
+    Object.assign(kosong.murid, isi.murid);
+    Object.assign(kosong.ortu, isi.ortu);
+    kosong.agamaNote = isi.agamaNote || '';
+  });
+  if (state.activeIndex >= state.students.length) state.activeIndex = 0;
   renderAll();
-  setStatus(`Berhasil memuat <strong>${state.students.length} murid</strong> dari ${sourceName} (Triwulan ${state.activeTriwulan}). Data rapor asli tidak diubah.`);
 }
 
-async function pullFromRaporServer() {
-  setStatus('Menghubungi <code>api_rapor.php</code> (mode baca saja)...');
-  try {
-    const res = await fetch(`${API_URL}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
-    const json = await res.json();
-    if (!json.ok || !json.data) {
-      throw new Error(json.error || 'Belum ada data tersimpan di server PC.');
-    }
-    applyRaporData(json.data, 'Server PC (api_rapor.php)');
-  } catch (err) {
-    setStatus(`Tidak dapat terhubung ke <code>api_rapor.php</code> (${err.message}). Pastikan file ini satu folder dengan <code>index.html</code> di XAMPP, atau gunakan <strong>Impor JSON Rapor</strong>.`, true);
+async function muatData() {
+  let rows, cfg;
+  const pilih = document.getElementById('pilihTw').value;
+  if (TOKEN_ORTU) {
+    const { data, error } = await sb.rpc('data_ortu', { p_token: TOKEN_ORTU });
+    if (error || !data) return setStatus('Link tidak valid atau data belum tersedia.', true);
+    rows = data.rapor; cfg = data.config;
+  } else {
+    const { data, error } = await sb.from('rapor').select('id,triwulan,urutan,data').order('urutan');
+    if (error) return setStatus('Gagal memuat: ' + escapeHtml(error.message), true);
+    rows = data.filter(r => r.id !== 'config');
+    cfg = data.find(r => r.id === 'config')?.data;
   }
-}
-
-function importRaporJSON(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      applyRaporData(parsed, `File ${file.name}`);
-    } catch (err) {
-      setStatus('Format file JSON tidak valid.', true);
-    } finally {
-      event.target.value = '';
-    }
-  };
-  reader.readAsText(file, 'UTF-8');
+  const ada = [...new Set(rows.map(r => r.triwulan))].sort((a, b) => ['I','II','III','IV'].indexOf(a) - ['I','II','III','IV'].indexOf(b));
+  if (!ada.length) return setStatus('Belum ada data siswa. Isi dulu di halaman rapor.', true);
+  const tw = ada.includes(pilih) ? pilih : ada[ada.length - 1];
+  document.getElementById('pilihTw').value = tw;
+  applyRaporData({
+    activeTriwulan: tw,
+    className: cfg?.className,
+    students: rows.filter(r => r.triwulan === tw).map(r => ({ ...r.data, id: r.id, scores: r.data.scores || {} }))
+  });
+  setStatus(`Memuat <strong>${state.students.length} murid</strong> (Triwulan ${tw}).`);
 }
 
 function renderStudentList() {
@@ -1171,13 +1135,14 @@ function updateField(group, key, val) {
   const inp = getInput(st);
   inp[group][key] = val;
   saveLocal();
-  if (state.isOnlineMode) saveOnlineDebounced();
+  saveOnlineDebounced();
 }
 function updateAgamaNote(val) {
   const st = state.students[state.activeIndex];
   const inp = getInput(st);
   inp.agamaNote = val;
   saveLocal();
+  saveOnlineDebounced('agamaNote');
 }
 
 function renderBanner() {
@@ -1322,96 +1287,50 @@ document.addEventListener('keydown', e => {
 });
 
 
-const ONLINE_URL_KEY = 'slc_online_api_url_v1';
-let onlineTimer = null;
-
-function getOnlineUrl() {
-  return (localStorage.getItem(ONLINE_URL_KEY) || '').trim();
-}
-function openOnlineConfig() {
-  document.getElementById('onlineUrlInput').value = getOnlineUrl();
-  document.getElementById('onlineModal').classList.add('open');
-}
-function closeOnlineConfig() {
-  document.getElementById('onlineModal').classList.remove('open');
-}
-function saveOnlineConfig() {
-  const url = (document.getElementById('onlineUrlInput').value || '').trim();
-  localStorage.setItem(ONLINE_URL_KEY, url);
-  state.isOnlineMode = !!url;
-  closeOnlineConfig();
-  setStatus(url ? 'Mode <strong>Online aktif</strong>! Setiap centang otomatis disiapkan untuk sinkron.' : 'Mode lokal aktif.');
-}
-
-function saveOnlineDebounced() {
-  const url = getOnlineUrl();
-  if (!url) return;
-  clearTimeout(onlineTimer);
-  onlineTimer = setTimeout(async () => {
-    const st = state.students[state.activeIndex];
-    const nis = getKey(st);
-    const payload = { action: 'save', nis: nis, name: st.name, data: getInput(st) };
-    try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      setStatus(`✔ Tersimpan online untuk <strong>${escapeHtml(st.name)}</strong>.`);
-    } catch (e) {
-      setStatus('Gagal mengirim ke server online, tersimpan aman di perangkat ini.', true);
-    }
+const timerIsian = {};
+function saveOnlineDebounced(bagian = state.activeTab === 'ortu' ? 'ortu' : state.activeTab === 'agama' ? 'agamaNote' : 'murid') {
+  const st = state.students[state.activeIndex];
+  if (!st.id) return;
+  const tw = state.activeTriwulan;
+  const isi = { [bagian]: getInput(st)[bagian] };
+  const k = st.id + tw + bagian;
+  clearTimeout(timerIsian[k]);
+  timerIsian[k] = setTimeout(async () => {
+    const { error } = TOKEN_ORTU
+      ? await sb.rpc('simpan_ortu', { p_token: TOKEN_ORTU, p_tw: tw, p_input: isi })
+      : await sb.rpc('simpan_input_guru', { p_id: st.id, p_tw: tw, p_input: isi });
+    if (error) return setStatus('Gagal menyimpan: ' + escapeHtml(error.message), true);
+    st.input = { ...st.input, ...isi };
+    setStatus(`✔ Tersimpan untuk <strong>${escapeHtml(st.name)}</strong>.`);
   }, 800);
 }
 
-function copyParentLink() {
-  const st = state.students[state.activeIndex];
-  const base = window.location.href.split('?')[0];
-  const nis = encodeURIComponent(getKey(st));
-  const link = `${base}?nis=${nis}&mode=ortu`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(link).then(() => {
-      alert(`Link khusus untuk orang tua ${st.name} berhasil disalin!
-
-${link}
-
-Saat link ini dibuka, orang tua hanya bisa melihat & mengisi milik anaknya sendiri.`);
-    }).catch(() => prompt('Salin link khusus orang tua ini:', link));
-  } else {
-    prompt('Salin link khusus orang tua ini:', link);
+async function copyParentLink() {
+  try {
+    const st = state.students[state.activeIndex];
+    const token = await buatLinkOrtu(st.id);
+    const link = window.location.href.split('?')[0] + '?t=' + token;
+    await navigator.clipboard?.writeText(link).catch(() => {});
+    prompt(`Link khusus orang tua ${st.name}:`, link);
+  } catch (e) {
+    setStatus('Gagal membuat link: ' + escapeHtml(e.message), true);
   }
 }
 
-function applyParentLockFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const mode = params.get('mode');
-  const nisParam = params.get('nis');
-  if (mode === 'ortu' && nisParam) {
+async function mulai() {
+  loadLocal();
+  renderAll();
+  if (TOKEN_ORTU) {
     document.body.classList.add('parent-locked');
-    const targetIdx = state.students.findIndex(s => getKey(s) === nisParam || String(s.nis) === nisParam);
-    if (targetIdx >= 0) {
-      state.activeIndex = targetIdx;
-    } else {
-      state.students = [{
-        name: `Murid (NIS ${nisParam})`,
-        nis: nisParam,
-        classOverride: state.className,
-        scores: {},
-        refleksi: '',
-        saran: ''
-      }];
-      state.activeIndex = 0;
-    }
     state.activeTab = 'ortu';
-    setStatus(`Mode Orang Tua aktif untuk <strong>${escapeHtml(state.students[state.activeIndex].name)}</strong>.`);
+    state.activeIndex = 0;
+  } else {
+    await masukGuru();
   }
+  await muatData();
+  if (TOKEN_ORTU) switchTab('ortu');
 }
-
-state.isOnlineMode = !!getOnlineUrl();
-loadLocal();
-applyParentLockFromUrl();
-renderAll();
+mulai();
 </script>
 </body>
 </html>

@@ -1241,35 +1241,35 @@
           <span class="nav-badge" id="navTwBadge">TW II</span>
         </div>
         <div class="nav-subtitle">
-          <span class="nav-sync-dot" id="navSyncDot" title="Status Server XAMPP"></span>
-          <span>SD Khalimul Khasan 1 • Server Lokal XAMPP</span>
+          <span class="nav-sync-dot" id="navSyncDot" title="Status sinkronisasi"></span>
+          <span>SD Khalimul Khasan 1 • Database Bersama</span>
         </div>
       </div>
     </div>
 
     <div class="nav-actions">
-      <div class="nav-group-pill" role="group" aria-label="Sinkronisasi Server PC">
-        <button type="button" class="nav-seg-btn nav-seg-save" onclick="syncToGoogleDrive()" title="Simpan perubahan ke Server PC (XAMPP)">
+      <div class="nav-group-pill" role="group" aria-label="Sinkronisasi">
+        <button type="button" class="nav-seg-btn nav-seg-save" onclick="simpanSekarang()" title="Simpan perubahan ke database">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
             <polyline points="17 21 17 13 7 13 7 21"/>
             <polyline points="7 3 7 8 15 8"/>
           </svg>
-          <span>Simpan PC</span>
+          <span>Simpan</span>
         </button>
         <span class="nav-seg-divider" aria-hidden="true"></span>
-        <button type="button" class="nav-seg-btn nav-seg-load" onclick="loadFromGoogleDrive()" title="Muat data terbaru dari Server PC (XAMPP)">
+        <button type="button" class="nav-seg-btn nav-seg-load" onclick="muatUlang()" title="Muat data terbaru dari database">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
             <path d="M3 3v5h5"/>
             <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
             <path d="M16 16h5v5"/>
           </svg>
-          <span>Muat PC</span>
+          <span>Muat Ulang</span>
         </button>
       </div>
 
-      <button type="button" class="nav-btn nav-btn-teal" onclick="openParentPortal()" title="Buka Portal Orang Tua di tab baru">
+      <button type="button" class="nav-btn nav-btn-teal" onclick="bukaPortalOrtu()" title="Buka Portal Orang Tua di tab baru">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
           <path d="M12 18h.01"/>
@@ -1572,37 +1572,24 @@
                 <line x1="6" y1="18" x2="6.01" y2="18"/>
               </svg>
             </span>
-            <span>Server Lokal XAMPP</span>
+            <span>Database Bersama</span>
           </div>
-
-          <div class="form-group">
-            <label for="cfgDriveUrl">Endpoint API (otomatis <code>api_rapor.php</code>)</label>
-            <input type="text" id="cfgDriveUrl" placeholder="api_rapor.php" oninput="updateDriveUrl()">
-          </div>
-
-          <label class="sb-switch-row">
-            <span>Sinkron otomatis tiap 5 detik</span>
-            <span class="sb-switch">
-              <input type="checkbox" id="cfgAutoPoll" checked onchange="toggleAutoPoll()">
-              <span class="sb-slider"></span>
-            </span>
-          </label>
 
           <div class="sb-csv-grid">
-            <button type="button" class="sb-btn sb-btn-emerald" onclick="syncToGoogleDrive()">
+            <button type="button" class="sb-btn sb-btn-emerald" onclick="simpanSekarang()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
                 <polyline points="17 21 17 13 7 13 7 21"/>
               </svg>
-              <span>Simpan PC</span>
+              <span>Simpan</span>
             </button>
-            <button type="button" class="sb-btn sb-btn-sky" onclick="loadFromGoogleDrive()">
+            <button type="button" class="sb-btn sb-btn-sky" onclick="muatUlang()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                 <path d="M3 3v5h5"/>
                 <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
               </svg>
-              <span>Muat PC</span>
+              <span>Muat Ulang</span>
             </button>
           </div>
         </div>
@@ -1611,7 +1598,7 @@
 
     <div class="sb-footer">
       <span class="sb-sync-dot" id="sidebarSyncDot"></span>
-      <div id="driveStatus" class="drive-status" title="Status Server XAMPP">Status: Mode Server XAMPP siap</div>
+      <div id="driveStatus" class="drive-status" title="Status sinkronisasi">Status: menunggu login</div>
     </div>
   </aside>
 
@@ -1757,6 +1744,10 @@
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script src="sync.js"></script>
 <script>
 const EMBEDDED_KOP_IMAGE = null;
 const SIDEBAR_TAB_KEY = 'rapor_sidebar_tab_v1';
@@ -2064,7 +2055,7 @@ function makeStudentEntry(idx, isSampleFirst = false) {
   const numStr = String(idx + 1).padStart(2, '0');
   if (isSampleFirst && idx === 0) {
     return {
-      name: 'ADIBA SHAKILA RAHMANIA',
+      name: 'NAMA SISWA 01',
       nis: '202560001',
       classOverride: '',
       scores: { ...ADIBA_SCORES },
@@ -2112,7 +2103,6 @@ let appState = {
     teacher: 'Rizky Wijayanto, S.Pd., Gr.',
     teacherNiy: 'NIY. 94102606262064',
     kopImage: EMBEDDED_KOP_IMAGE,
-    driveScriptUrl: 'api_rapor.php',
     geminiApiKey: ''
   },
   activeIndex: 0,
@@ -2177,6 +2167,7 @@ function handleTriwulanChange() {
       const gen = buildNarrativeForStudent(st);
       st.refleksi = gen.refleksi;
       st.saran = gen.saran;
+      delete st.input;
     });
     appState.students = baseStudents;
     appState.triwulanData[nextTw] = cloneStudentsData(baseStudents);
@@ -2379,35 +2370,6 @@ function importStudentsCSV(event) {
   reader.readAsText(file, 'UTF-8');
 }
 
-function loadState() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
-        appState = parsed;
-        if (!appState.config.kopImage && EMBEDDED_KOP_IMAGE) {
-          appState.config.kopImage = EMBEDDED_KOP_IMAGE;
-        }
-        ensureTriwulanStructure();
-        return;
-      }
-    } catch (e) {}
-  }
-  appState.students = createInitialStudents(21);
-  ensureTriwulanStructure();
-  saveState();
-}
-
-function saveState() {
-  try {
-    syncCurrentToTriwulanStore();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-  } catch (e) {
-    console.warn('Storage lokal penuh:', e);
-  }
-}
-
 // ================= GENERATOR DESKRIPSI OTOMATIS =================
 function buildNarrativeForStudent(student) {
   const scores = student.scores;
@@ -2571,154 +2533,9 @@ Ketentuan penulisan:
   }
 }
 
-// ================= XAMPP LOCAL SERVER SYNC (MULTI-USER PC) =================
-let autoPollTimer = null;
-let lastKnownServerTime = '';
-let isSavingToServer = false;
-
-function getApiEndpoint() {
-  const inputVal = (document.getElementById('cfgDriveUrl')?.value || '').trim();
-  if (inputVal) return inputVal;
-  if (appState?.config?.driveScriptUrl) return appState.config.driveScriptUrl.trim();
-  return 'api_rapor.php';
-}
-
-function setDriveStatus(msg, isError = false) {
-  const el = document.getElementById('driveStatus');
-  if (el) {
-    el.textContent = msg;
-    el.title = msg;
-    el.style.color = isError ? '#dc2626' : '#0f766e';
-  }
-  const dots = [document.getElementById('navSyncDot'), document.getElementById('sidebarSyncDot')];
-  dots.forEach((dot) => {
-    if (!dot) return;
-    dot.classList.remove('busy', 'error');
-    dot.title = msg;
-    if (isError) {
-      dot.classList.add('error');
-    } else if (/Menyimpan|Memuat/.test(msg)) {
-      dot.classList.add('busy');
-    }
-  });
-}
-
-function updateDriveUrl() {
-  if (!appState.config) appState.config = {};
-  appState.config.driveScriptUrl = document.getElementById('cfgDriveUrl').value.trim();
-  saveState();
-}
-
-function applyServerState(serverState, keepActiveIndex = true) {
-  const prevIdx = appState.activeIndex || 0;
-  const currentEndpoint = getApiEndpoint();
-  appState = serverState;
-  if (!appState.config) appState.config = {};
-  appState.config.driveScriptUrl = currentEndpoint;
-  if (!appState.config.kopImage && EMBEDDED_KOP_IMAGE) {
-    appState.config.kopImage = EMBEDDED_KOP_IMAGE;
-  }
-  ensureTriwulanStructure();
-  if (keepActiveIndex && prevIdx >= 0 && prevIdx < appState.students.length) {
-    appState.activeIndex = prevIdx;
-  }
-  saveState();
-  renderAll();
-  document.getElementById('cfgDriveUrl').value = currentEndpoint;
-}
-
-async function syncToGoogleDrive(silent = false) {
-  const url = getApiEndpoint();
-  if (isSavingToServer) return;
-
-  try {
-    isSavingToServer = true;
-    syncCurrentToTriwulanStore();
-    if (!silent) {
-      setDriveStatus(`Status: Menyimpan data ${appState.students.length} siswa (Triwulan ${appState.activeTriwulan}) ke PC...`);
-    }
-    const payload = {
-      state: JSON.parse(JSON.stringify(appState)),
-      savedAt: new Date().toISOString()
-    };
-
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-
-    const result = await response.json();
-    if (!result.ok) {
-      throw new Error(result.error || 'Gagal menyimpan ke server XAMPP.');
-    }
-
-    if (result.updatedAt) lastKnownServerTime = result.updatedAt;
-    const waktu = new Date().toLocaleTimeString('id-ID');
-    setDriveStatus(`Status: Tersimpan di PC (${waktu})`);
-  } catch (err) {
-    console.error(err);
-    setDriveStatus(`Status: Gagal simpan — ${err.message} (Pastikan Apache XAMPP menyala)`, true);
-  } finally {
-    isSavingToServer = false;
-  }
-}
-
-async function loadFromGoogleDrive(isBackgroundPoll = false) {
-  const url = getApiEndpoint();
-  if (isSavingToServer) return;
-
-  const activeTag = document.activeElement ? document.activeElement.tagName : '';
-  const isEditingText = (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable);
-  if (isBackgroundPoll && isEditingText) return;
-
-  try {
-    if (!isBackgroundPoll) {
-      setDriveStatus('Status: Memuat data terbaru dari server XAMPP...');
-    }
-    const response = await fetch(`${url}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
-    const result = await response.json();
-
-    if (!result.ok) {
-      throw new Error(result.error || 'Gagal memuat data dari server XAMPP.');
-    }
-
-    if (result.updatedAt && isBackgroundPoll && result.updatedAt === lastKnownServerTime) {
-      return;
-    }
-
-    if (result.data && Array.isArray(result.data.students) && result.data.students.length > 0) {
-      if (result.updatedAt) lastKnownServerTime = result.updatedAt;
-      applyServerState(result.data, true);
-      const waktu = new Date().toLocaleTimeString('id-ID');
-      setDriveStatus(`Status: Sinkron dengan PC (${waktu})`);
-    } else if (!isBackgroundPoll) {
-      setDriveStatus('Status: Belum ada file tersimpan di server PC. Klik "Simpan PC" untuk membuat data awal.');
-    }
-  } catch (err) {
-    console.error(err);
-    if (!isBackgroundPoll) {
-      setDriveStatus(`Status: Gagal muat — ${err.message} (Pastikan dibuka lewat http://localhost/...)`, true);
-    }
-  }
-}
-
-function toggleAutoPoll() {
-  const cb = document.getElementById('cfgAutoPoll');
-  if (autoPollTimer) {
-    clearInterval(autoPollTimer);
-    autoPollTimer = null;
-  }
-  if (cb && cb.checked) {
-    autoPollTimer = setInterval(() => {
-      loadFromGoogleDrive(true);
-    }, 5000);
-  }
-}
-
 // ================= RENDERING UI & RAPOR =================
 function renderKop() {
-  const html = appState.config.kopImage
+  const html = /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+\/=]+$/.test(appState.config.kopImage || '')
     ? `<img src="${appState.config.kopImage}" alt="Kop Surat Sekolah">`
     : `<div class="kop-fallback">
         <div class="kop-left">
@@ -2884,7 +2701,6 @@ function renderSidebar() {
   const countEl = document.getElementById('studentCountLabel');
   if (countEl) countEl.textContent = String(appState.students.length);
 
-  document.getElementById('cfgDriveUrl').value = cfg.driveScriptUrl || 'api_rapor.php';
   document.getElementById('cfgTitle').value = cfg.title;
   document.getElementById('cfgSchool').value = cfg.school;
   document.getElementById('cfgYear').value = cfg.year;
@@ -3022,7 +2838,10 @@ function importJSON(event) {
     try {
       const parsed = JSON.parse(e.target.result);
       if (parsed && Array.isArray(parsed.students)) {
+        if (!confirm('Data dari file ini akan menggantikan data bersama untuk SEMUA guru. Lanjutkan?')) return;
+        parsed.config = { ...appState.config, ...parsed.config, geminiApiKey: appState.config.geminiApiKey };
         appState = parsed;
+        ensureTriwulanStructure();
         saveState();
         renderAll();
         alert('Data berhasil dipulihkan!');
@@ -3035,20 +2854,7 @@ function importJSON(event) {
 }
 
 
-function openParentPortal() {
-  const stIdx = typeof appState?.activeIndex === 'number' ? appState.activeIndex : 0;
-  const tw = appState?.activeTriwulan || 'II';
-  const st = appState?.students?.[stIdx];
-  const nisParam = st && st.nis ? `&nis=${encodeURIComponent(st.nis)}` : '';
-  const url = `portal_orang_tua.html?tw=${encodeURIComponent(tw)}&idx=${stIdx}${nisParam}`;
-  window.open(url, '_blank');
-}
-
-loadState();
-restoreSidebarTab();
-renderAll();
-toggleAutoPoll();
-loadFromGoogleDrive(true);
+mulaiAplikasi();
 </script>
 </body>
 </html>

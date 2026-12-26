@@ -544,6 +544,9 @@
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
 <script>
 const STORAGE_KEY = 'rapor_triwulan_kk1_v3';
 const ROMAN_LIST = ['I', 'II', 'III', 'IV'];
@@ -665,8 +668,7 @@ let portalState = {
     school: 'SD Khalimul Khasan 1 Bilingual School',
     year: 'Tahun Ajaran 2026/2027',
     className: '2 (Dua) - Al-Razi',
-    teacher: 'Rizky Wijayanto, S.Pd., Gr.',
-    driveScriptUrl: 'api_rapor.php'
+    teacher: 'Rizky Wijayanto, S.Pd., Gr.'
   },
   students: [],
   triwulanData: { I: null, II: null, III: null, IV: null }
@@ -710,7 +712,7 @@ function calcOverallPercent(scores) {
 function getStudentsForTriwulan(tw) {
   const store = portalState.triwulanData && portalState.triwulanData[tw];
   if (Array.isArray(store) && store.length > 0) return store;
-  return tw === portalState.activeTriwulan ? (portalState.students || []) : [];
+  return [];
 }
 
 function findStudentInTriwulan(tw, refStudent, fallbackIdx) {
@@ -727,40 +729,22 @@ function findStudentInTriwulan(tw, refStudent, fallbackIdx) {
   return list[fallbackIdx] || null;
 }
 
-function loadFromLocalStorage() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
-      portalState = {
-        activeTriwulan: parsed.activeTriwulan || 'II',
-        activeIndex: typeof parsed.activeIndex === 'number' ? parsed.activeIndex : 0,
-        config: { ...portalState.config, ...(parsed.config || {}) },
-        students: parsed.students,
-        triwulanData: parsed.triwulanData || { I: null, II: null, III: null, IV: null }
-      };
-    }
-  } catch (e) {}
-}
-
 async function reloadParentData() {
-  const endpoint = (portalState?.config?.driveScriptUrl || 'api_rapor.php').trim() || 'api_rapor.php';
-  try {
-    const res = await fetch(`${endpoint}?_t=${Date.now()}`, { cache: 'no-store' });
-    const json = await res.json();
-    if (json?.ok && json?.data?.students?.length) {
-      const d = json.data;
-      portalState = {
-        activeTriwulan: d.activeTriwulan || portalState.activeTriwulan || 'II',
-        activeIndex: typeof d.activeIndex === 'number' ? d.activeIndex : portalState.activeIndex,
-        config: { ...portalState.config, ...(d.config || {}) },
-        students: d.students,
-        triwulanData: d.triwulanData || { I: null, II: null, III: null, IV: null }
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
-    }
-  } catch (e) {
-    loadFromLocalStorage();
-  }
+  const token = new URLSearchParams(location.search).get('t');
+  const gagal = pesan => { document.getElementById('parentChildName').textContent = pesan; };
+  if (!token) return gagal('Buka lewat link dari guru');
+  const { data, error } = await sb.rpc('data_ortu', { p_token: token });
+  if (error || !data) return gagal('Link tidak valid atau data belum tersedia');
+  const triwulanData = { I: null, II: null, III: null, IV: null };
+  data.rapor.forEach(r => { triwulanData[r.triwulan] = [r.data]; });
+  const terakhir = data.rapor[data.rapor.length - 1];
+  const pilihan = document.getElementById('selectTriwulan').value;
+  const tw = portalState.students.length && triwulanData[pilihan] ? pilihan : terakhir.triwulan;
+  portalState = {
+    activeTriwulan: tw, activeIndex: 0,
+    config: { ...portalState.config, ...(data.config || {}) },
+    students: triwulanData[tw], triwulanData
+  };
   populateSelectors();
   renderView();
 }
@@ -770,6 +754,7 @@ function populateSelectors() {
   twSelect.value = ROMAN_LIST.includes(portalState.activeTriwulan) ? portalState.activeTriwulan : 'II';
 
   const list = getStudentsForTriwulan(twSelect.value);
+  document.getElementById('selectStudent').disabled = true;
   const activeList = list.length ? list : (portalState.students || []);
   if (portalState.activeIndex >= activeList.length) portalState.activeIndex = 0;
 
@@ -796,11 +781,15 @@ function onSelectStudent() {
   renderView();
 }
 
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function renderSplitStory(text, nick) {
   const container = document.getElementById('storyContainer');
   const cleanText = (text || '').trim();
   if (!cleanText) {
-    container.innerHTML = `<div class="story-box story-kelas"><div class="story-label">👩‍🏫 Catatan Guru Kelas</div>${nick} sudah mengikuti kegiatan di kelas dengan baik.</div>`;
+    container.innerHTML = `<div class="story-box story-kelas"><div class="story-label">👩‍🏫 Catatan Guru Kelas</div>${escHtml(nick)} sudah mengikuti kegiatan di kelas dengan baik.</div>`;
     return;
   }
 
@@ -816,7 +805,7 @@ function renderSplitStory(text, nick) {
     (inAgama ? agamaParts : kelasParts).push(t);
   });
 
-  const esc = s => s.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+  const esc = escHtml;
   let html = '';
   if (kelasParts.length) {
     html += `<div class="story-box story-kelas"><div class="story-label">👩‍🏫 Catatan Guru Kelas</div>${esc(kelasParts.join(' '))}</div>`;
@@ -913,9 +902,7 @@ function sendWhatsAppSummary() {
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-loadFromLocalStorage();
-populateSelectors();
-renderView();
+localStorage.removeItem(STORAGE_KEY);
 reloadParentData();
 updateTimerUI();
 startTimerLoop();
