@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabar Perkembangan Anak — Tampilan IFP</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --brand-soft: #f0fdfa;
+    --border: #cbd5e1;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* Header IFP */
+  .top-bar {
+    background: var(--brand);
+    color: #ffffff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: clamp(20px, 1.8vw, 28px);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: clamp(13px, 1vw, 16px);
+    opacity: 0.92;
+    margin: 2px 0 0 0;
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Timer Besar untuk IFP */
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: var(--brand);
+    padding: 8px 18px;
+    border-radius: 16px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+    transition: all 0.25s ease;
+  }
+
+  .timer-box.is-warning {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 3px solid var(--warn);
+  }
+
+  .timer-box.is-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border: 3px solid var(--danger);
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .timer-display {
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    min-width: 96px;
+    text-align: center;
+  }
+
+  .timer-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .timer-btn:hover, .timer-btn:active { background: #e2e8f0; }
+
+  .btn-fs {
+    border: 2px solid rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-fs:hover { background: rgba(255,255,255,0.28); }
+
+  /* Layout Utama 2 Kolom Full IFP */
+  .main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(320px, 31%) 1fr;
+    gap: 20px;
+    padding: 20px 28px;
+    overflow: hidden;
+  }
+
+  /* Panel Kiri: Kontrol, Nama, Skor */
+  .left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .field select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 19px;
+    font-weight: 800;
+    border: 2px solid #94a3b8;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .child-card {
+    background: linear-gradient(160deg, #f0fdfa 0%, #ffffff 100%);
+    border: 2px solid #5eead4;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .child-name {
+    margin: 0;
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .child-meta {
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .score-box {
+    margin-top: 18px;
+    background: var(--brand);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .score-val {
+    font-size: clamp(34px, 3vw, 48px);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .score-lbl {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 4px;
+    opacity: 0.95;
+  }
+
+  .quick-tools {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-tool {
+    flex: 1;
+    min-width: 110px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn-tool:hover { background: #f8fafc; }
+  .btn-tool-green { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+  /* Panel Kanan: Tab & Konten Besar */
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 14px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .tab-btn {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    padding: 16px 12px;
+    border-radius: 16px;
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .tab-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  }
+
+  .content-scroll {
+    flex: 1;
+    background: var(--card);
+    border: 2px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 26px 30px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel h3 {
+    margin: 0 0 18px 0;
+    font-size: clamp(22px, 1.8vw, 28px);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* Grid 3 kolom/2 kolom Ringkasan Bidang agar muat tanpa banyak scroll */
+  .aspect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .aspect-item {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .aspect-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .aspect-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .aspect-desc {
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.45;
+  }
+
+  .pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-top { background: #dcfce7; color: #166534; }
+  .pill-good { background: #e0f2fe; color: #075985; }
+  .pill-grow { background: #fef3c7; color: #92400e; }
+
+  /* Cerita Guru */
+  .story-box {
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    font-size: clamp(19px, 1.5vw, 23px);
+    line-height: 1.65;
+  }
+  .story-kelas {
+    background: #f0f9ff;
+    border-left: 8px solid #2563eb;
+  }
+  .story-agama {
+    background: #f0fdf4;
+    border-left: 8px solid #059669;
+  }
+  .story-label {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    color: #1e293b;
+  }
+
+  /* Grafik Besar */
+  .chart-summary {
+    font-size: clamp(19px, 1.5vw, 22px);
+    font-weight: 700;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    padding: 16px 20px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+
+  .chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .bar-item {
+    display: grid;
+    grid-template-columns: 140px 1fr 90px;
+    align-items: center;
+    gap: 18px;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .bar-track {
+    height: 36px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Saran Rumah */
+  .tips-box {
+    background: #fffbeb;
+    border: 2.5px solid #fcd34d;
+    border-radius: 18px;
+    padding: 28px 30px;
+    font-size: clamp(20px, 1.6vw, 25px);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  /* Responsif jika dibuka di HP/Tablet kecil */
+  @media (max-width: 960px) {
+    html, body { overflow: auto; }
+    .app-shell { height: auto; min-height: 100vh; }
+    .main-grid { grid-template-columns: 1fr; overflow: visible; padding: 14px; }
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+    .top-bar { flex-wrap: wrap; padding: 12px 16px; }
+  }
+
+  @media print {
+    .top-bar, .left-panel .quick-tools, .tabs, .field { display: none !important; }
+    html, body, .app-shell, .main-grid, .content-scroll { overflow: visible; height: auto; }
+    .main-grid { display: block; }
+    .panel { display: block !important; margin-bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div>
+      <h1 class="brand-title">🌱 Kabar Perkembangan Anak</h1>
+      <p class="brand-sub" id="bannerSchool">SD Khalimul Khasan 1 Bilingual School</p>
+    </div>
+
+    <div class="top-right">
+      <div class="timer-box" id="timerBox">
+        <span style="font-size:20px;">⏱️</span>
+        <span class="timer-display" id="timerDisplay">07:00</span>
+        <button type="button" class="timer-btn" id="btnTimerToggle" onclick="toggleTimer()">Jeda</button>
+        <button type="button" class="timer-btn" onclick="resetTimer(true)">Ulang</button>
+      </div>
+      <button type="button" class="btn-fs" onclick="toggleFullScreen()" id="btnFs">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- PANEL KIRI -->
+    <aside class="left-panel">
+      <div class="card">
+        <div class="field">
+          <label for="selectTriwulan">Periode</label>
+          <select id="selectTriwulan" onchange="onSelectTriwulan()">
+            <option value="I">Triwulan I</option>
+            <option value="II">Triwulan II</option>
+            <option value="III">Triwulan III</option>
+            <option value="IV">Triwulan IV</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selectStudent">Pilih Nama Anak (ganti = timer ulang 7 menit)</label>
+          <select id="selectStudent" onchange="onSelectStudent()"></select>
+        </div>
+      </div>
+
+      <div class="card child-card">
+        <h2 class="child-name" id="parentChildName">-</h2>
+        <div class="child-meta" id="parentChildMeta">Triwulan - • Kelas -</div>
+        <div class="score-box">
+          <div class="score-val" id="overallScoreVal">-</div>
+          <div class="score-lbl" id="overallScoreLbl">Perkembangan</div>
+        </div>
+      </div>
+
+      <div class="quick-tools">
+        <a href="index.html" class="btn-tool">← Rapor Guru</a>
+        <button type="button" class="btn-tool" onclick="reloadParentData()">🔄 Segarkan</button>
+        <button type="button" class="btn-tool btn-tool-green" onclick="sendWhatsAppSummary()">💬 Kirim WA</button>
+        <button type="button" class="btn-tool" onclick="window.print()">🖨️ Cetak</button>
+      </div>
+    </aside>
+
+    <!-- PANEL KANAN -->
+    <section class="right-panel">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-ringkasan" onclick="switchTab('tab-ringkasan')">1. Ringkasan</button>
+        <button type="button" class="tab-btn" data-tab="tab-cerita" onclick="switchTab('tab-cerita')">2. Cerita Guru</button>
+        <button type="button" class="tab-btn" data-tab="tab-grafik" onclick="switchTab('tab-grafik')">3. Grafik</button>
+        <button type="button" class="tab-btn" data-tab="tab-saran" onclick="switchTab('tab-saran')">4. Saran Rumah</button>
+      </nav>
+
+      <div class="content-scroll">
+        <!-- TAB 1: RINGKASAN -->
+        <div id="tab-ringkasan" class="panel active">
+          <h3>Ringkasan Tiap Bidang</h3>
+          <div class="aspect-grid" id="aspectList"></div>
+        </div>
+
+        <!-- TAB 2: CERITA GURU -->
+        <div id="tab-cerita" class="panel">
+          <h3>Cerita Keseharian di Sekolah</h3>
+          <div id="storyContainer"></div>
+        </div>
+
+        <!-- TAB 3: GRAFIK -->
+        <div id="tab-grafik" class="panel">
+          <h3>Perbandingan Triwulan I – IV</h3>
+          <div class="chart-summary" id="chartSummary">-</div>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+
+        <!-- TAB 4: SARAN RUMAH -->
+        <div id="tab-saran" class="panel">
+          <h3>Pendampingan di Rumah</h3>
+          <div class="tips-box" id="tipsBox">-</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'rapor_triwulan_kk1_v3';
+const ROMAN_LIST = ['I', 'II', 'III', 'IV'];
+const TW_COLORS = { I: '#0284c7', II: '#0f766e', III: '#d97706', IV: '#7c3aed' };
+const GRADE_RANK = { 'Exceptional': 5, 'A': 4, 'B': 3, 'C': 2, 'Defisit': 1 };
+
+/* ================= FULLSCREEN IFP ================= */
+function toggleFullScreen() {
+  const btn = document.getElementById('btnFs');
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().then(() => {
+      btn.textContent = '✕ Keluar Fullscreen';
+    }).catch(() => {});
+  } else {
+    document.exitFullscreen().then(() => {
+      btn.textContent = '⛶ Fullscreen';
+    }).catch(() => {});
+  }
+}
+
+/* ================= TIMER MUNDUR 7 MENIT ================= */
+const TIMER_DURATION_SEC = 7 * 60;
+let timeLeft = TIMER_DURATION_SEC;
+let timerInterval = null;
+let timerRunning = true;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateTimerUI() {
+  const box = document.getElementById('timerBox');
+  const display = document.getElementById('timerDisplay');
+  const btn = document.getElementById('btnTimerToggle');
+
+  display.textContent = timeLeft > 0 ? formatTime(timeLeft) : '00:00';
+  btn.textContent = timerRunning ? 'Jeda' : 'Mulai';
+
+  box.classList.remove('is-warning', 'is-danger');
+  if (timeLeft <= 0) {
+    box.classList.add('is-danger');
+  } else if (timeLeft <= 120) {
+    box.classList.add('is-warning');
+  }
+}
+
+function startTimerLoop() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    if (timeLeft > 0) {
+      timeLeft--;
+      updateTimerUI();
+    } else {
+      timerRunning = false;
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  if (timeLeft <= 0) { resetTimer(true); return; }
+  timerRunning = !timerRunning;
+  updateTimerUI();
+}
+
+function resetTimer(autoStart = true) {
+  timeLeft = TIMER_DURATION_SEC;
+  timerRunning = autoStart;
+  updateTimerUI();
+}
+
+/* ================= DATA & RENDER ================= */
+const ASPECT_GROUPS = [
+  { key: 'KOGNITIF', label: '1. Cara Berpikir & Belajar', ids: ['RP', 'PI', 'RM', 'PM', 'KR', 'KI'],
+    topText: 'Menangkap pelajaran & berpikir cermat dengan sangat baik.',
+    goodText: 'Fokus, menangkap arahan, dan belajar sudah baik.',
+    lowText: 'Perlu dibantu membiasakan fokus pelan-pelan di rumah.' },
+  { key: 'AFEKTIF', label: '2. Perasaan, Semangat & Sabar', ids: ['EM', 'SH', 'MO', 'KS', 'KT'],
+    topText: 'Empati hangat, semangat tinggi, dan emosi terkendali.',
+    goodText: 'Suasana hati dan kesabaran cukup terjaga.',
+    lowText: 'Perlu ditemani dengan obrolan hangat saat kurang semangat.' },
+  { key: 'PSIKOMOTOR', label: '3. Gerak Tubuh & Kerapian', ids: ['MK', 'MH', 'RE_PSI', 'KK'],
+    topText: 'Lincah serta rapi dalam menulis & memakai alat belajar.',
+    goodText: 'Gerak aktif dan kerapian tangan berkembang baik.',
+    lowText: 'Bisa dilatih lewat mewarnai atau merapikan barang sendiri.' },
+  { key: 'SOSIAL', label: '4. Berteman & Bercerita', ids: ['OT', 'LD', 'AT', 'KO'],
+    topText: 'Luwes bergaul, mau membantu teman, dan percaya diri.',
+    goodText: 'Mengikuti aturan dan mau bekerja sama dengan baik.',
+    lowText: 'Ajak ngobrol santai tiap hari agar makin percaya diri.' },
+  { key: 'ISLAMIC LITERACY', label: '5. Mengaji, Akhlak & Ibadah', ids: ['AQ', 'AK', 'IB'],
+    topText: 'Sangat antusias dalam hafalan, sopan santun, dan ibadah.',
+    goodText: 'Mengikuti hafalan, adab, dan ibadah dengan baik.',
+    lowText: 'Bisa dibiasakan muroja’ah sebentar tiap hari di rumah.' },
+  { key: 'BILINGUAL', label: '6. Dua Bahasa (Bilingual)', ids: ['KD', 'SB'],
+    topText: 'Sangat percaya diri mencoba kosakata dua bahasa.',
+    goodText: 'Mau mencoba kosakata dan kegiatan dua bahasa.',
+    lowText: 'Kenalkan kata bahasa Inggris ringan lewat lagu/permainan.' },
+  { key: 'TALENTS', label: '7. Ciri Khas & Hobi', ids: ['UQ', 'IN'],
+    topText: 'Punya kepribadian unik dan minat positif yang menonjol.',
+    goodText: 'Mulai menunjukkan minat dan hobi positif.',
+    lowText: 'Beri pujian atas hal kecil yang anak sukai.' },
+  { key: 'EXPERIENCE', label: '8. Rasa Ingin Tahu', ids: ['EX', 'OB', 'RE_EXP'],
+    topText: 'Sangat penasaran mencoba hal baru dan jeli mengamati.',
+    goodText: 'Mau mencoba hal baru dan mengamati sekitar.',
+    lowText: 'Ajak mengamati hal menarik di sekitar rumah.' },
+  { key: 'INKLUSIVITAS', label: '9. Peduli & Adil', ids: ['SO', 'FA', 'PH'],
+    topText: 'Sangat peduli, gemar berbagi, dan adil ke semua teman.',
+    goodText: 'Mau berbagi dan menghormati teman dengan baik.',
+    lowText: 'Biasakan berbagi dan saling menghargai di rumah.' }
+];
+
+let portalState = {
+  activeTriwulan: 'II',
+  activeIndex: 0,
+  config: {
+    school: 'SD Khalimul Khasan 1 Bilingual School',
+    year: 'Tahun Ajaran 2026/2027',
+    className: '2 (Dua) - Al-Razi',
+    teacher: 'Rizky Wijayanto, S.Pd., Gr.',
+    driveScriptUrl: 'api_rapor.php'
+  },
+  students: [],
+  triwulanData: { I: null, II: null, III: null, IV: null }
+};
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+  });
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.toggle('active', p.id === tabId);
+  });
+}
+
+function formatCasualName(fullName) {
+  const first = String(fullName || 'Anak').trim().split(/\s+/)[0].toLowerCase();
+  return first ? first.charAt(0).toUpperCase() + first.slice(1) : 'Anak';
+}
+
+function toCasualIndonesian(rawText, childName) {
+  if (!rawText || !rawText.trim()) return '';
+  return rawText.trim().replace(/\bAnanda\b/g, formatCasualName(childName));
+}
+
+function calcGroupPercent(group, scores) {
+  if (!scores) return null;
+  const ranks = group.ids.map(id => GRADE_RANK[scores[id] || 'B'] || 3);
+  return Math.round(((ranks.reduce((a, b) => a + b, 0) / ranks.length) / 5) * 100);
+}
+
+function calcOverallPercent(scores) {
+  if (!scores) return null;
+  let sum = 0, cnt = 0;
+  ASPECT_GROUPS.forEach(g => {
+    const p = calcGroupPercent(g, scores);
+    if (p !== null) { sum += p; cnt++; }
+  });
+  return cnt > 0 ? Math.round(sum / cnt) : null;
+}
+
+function getStudentsForTriwulan(tw) {
+  const store = portalState.triwulanData && portalState.triwulanData[tw];
+  if (Array.isArray(store) && store.length > 0) return store;
+  return tw === portalState.activeTriwulan ? (portalState.students || []) : [];
+}
+
+function findStudentInTriwulan(tw, refStudent, fallbackIdx) {
+  const list = getStudentsForTriwulan(tw);
+  if (!list.length) return null;
+  if (refStudent?.nis) {
+    const byNis = list.find(s => String(s.nis || '').trim() === String(refStudent.nis).trim());
+    if (byNis) return byNis;
+  }
+  if (refStudent?.name) {
+    const byName = list.find(s => String(s.name || '').trim().toLowerCase() === String(refStudent.name).trim().toLowerCase());
+    if (byName) return byName;
+  }
+  return list[fallbackIdx] || null;
+}
+
+function loadFromLocalStorage() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+      portalState = {
+        activeTriwulan: parsed.activeTriwulan || 'II',
+        activeIndex: typeof parsed.activeIndex === 'number' ? parsed.activeIndex : 0,
+        config: { ...portalState.config, ...(parsed.config || {}) },
+        students: parsed.students,
+        triwulanData: parsed.triwulanData || { I: null, II: null, III: null, IV: null }
+      };
+    }
+  } catch (e) {}
+}
+
+async function reloadParentData() {
+  const endpoint = (portalState?.config?.driveScriptUrl || 'api_rapor.php').trim() || 'api_rapor.php';
+  try {
+    const res = await fetch(`${endpoint}?_t=${Date.now()}`, { cache: 'no-store' });
+    const json = await res.json();
+    if (json?.ok && json?.data?.students?.length) {
+      const d = json.data;
+      portalState = {
+        activeTriwulan: d.activeTriwulan || portalState.activeTriwulan || 'II',
+        activeIndex: typeof d.activeIndex === 'number' ? d.activeIndex : portalState.activeIndex,
+        config: { ...portalState.config, ...(d.config || {}) },
+        students: d.students,
+        triwulanData: d.triwulanData || { I: null, II: null, III: null, IV: null }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+    }
+  } catch (e) {
+    loadFromLocalStorage();
+  }
+  populateSelectors();
+  renderView();
+}
+
+function populateSelectors() {
+  const twSelect = document.getElementById('selectTriwulan');
+  twSelect.value = ROMAN_LIST.includes(portalState.activeTriwulan) ? portalState.activeTriwulan : 'II';
+
+  const list = getStudentsForTriwulan(twSelect.value);
+  const activeList = list.length ? list : (portalState.students || []);
+  if (portalState.activeIndex >= activeList.length) portalState.activeIndex = 0;
+
+  const stSelect = document.getElementById('selectStudent');
+  stSelect.innerHTML = '';
+  activeList.forEach((st, i) => {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = `${i + 1}. ${st.name || 'Siswa'}`;
+    stSelect.appendChild(opt);
+  });
+  stSelect.value = String(portalState.activeIndex);
+}
+
+function onSelectTriwulan() {
+  portalState.activeTriwulan = document.getElementById('selectTriwulan').value;
+  populateSelectors();
+  renderView();
+}
+
+function onSelectStudent() {
+  portalState.activeIndex = parseInt(document.getElementById('selectStudent').value, 10) || 0;
+  resetTimer(true);
+  renderView();
+}
+
+function renderSplitStory(text, nick) {
+  const container = document.getElementById('storyContainer');
+  const cleanText = (text || '').trim();
+  if (!cleanText) {
+    container.innerHTML = `<div class="story-box story-kelas"><div class="story-label">👩‍🏫 Catatan Guru Kelas</div>${nick} sudah mengikuti kegiatan di kelas dengan baik.</div>`;
+    return;
+  }
+
+  const sentences = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+  const religiousRegex = /(keagamaan|ngaji|mengaji|al-?qur['’]?an|hafalan|muroja['’]?ah|ibadah|sholat|shalat|doa|adab|akhlak|surat pendek|islamic)/i;
+  const kelasParts = [], agamaParts = [];
+  let inAgama = false;
+
+  sentences.forEach(s => {
+    const t = s.trim();
+    if (!t) return;
+    if (religiousRegex.test(t)) inAgama = true;
+    (inAgama ? agamaParts : kelasParts).push(t);
+  });
+
+  const esc = s => s.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+  let html = '';
+  if (kelasParts.length) {
+    html += `<div class="story-box story-kelas"><div class="story-label">👩‍🏫 Catatan Guru Kelas</div>${esc(kelasParts.join(' '))}</div>`;
+  }
+  if (agamaParts.length) {
+    html += `<div class="story-box story-agama"><div class="story-label">🕌 Catatan Guru Agama</div>${esc(agamaParts.join(' '))}</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function renderView() {
+  const tw = portalState.activeTriwulan || 'II';
+  const activeList = getStudentsForTriwulan(tw).length ? getStudentsForTriwulan(tw) : (portalState.students || []);
+  const st = activeList[portalState.activeIndex] || activeList[0] || { name: 'Siswa', nis: '-', scores: {}, refleksi: '', saran: '' };
+  const cfg = portalState.config || {};
+  const nick = formatCasualName(st.name);
+
+  document.getElementById('bannerSchool').textContent = cfg.school || 'Sekolah';
+  document.getElementById('parentChildName').textContent = st.name || 'Nama Anak';
+  document.getElementById('parentChildMeta').textContent = `Triwulan ${tw} • Kelas ${st.classOverride || cfg.className || '-'}`;
+
+  const overall = calcOverallPercent(st.scores || {});
+  document.getElementById('overallScoreVal').textContent = overall !== null ? `${overall}%` : '-';
+  document.getElementById('overallScoreLbl').textContent =
+    overall === null ? 'Belum ada' : overall >= 76 ? '🌟 Sangat Baik' : overall >= 54 ? '👍 Baik' : '🌱 Ditemani';
+
+  const listEl = document.getElementById('aspectList');
+  listEl.innerHTML = '';
+  ASPECT_GROUPS.forEach(grp => {
+    const pct = calcGroupPercent(grp, st.scores || {}) || 60;
+    const isTop = pct >= 76, isGood = pct >= 54 && pct < 76;
+    const pillClass = isTop ? 'pill-top' : isGood ? 'pill-good' : 'pill-grow';
+    const pillText = isTop ? '🌟 Menonjol' : isGood ? '👍 Baik' : '🌱 Ditemani';
+    const note = isTop ? grp.topText : isGood ? grp.goodText : grp.lowText;
+
+    const item = document.createElement('div');
+    item.className = 'aspect-item';
+    item.innerHTML = `
+      <div class="aspect-top">
+        <span class="aspect-title">${grp.label}</span>
+        <span class="pill ${pillClass}">${pillText}</span>
+      </div>
+      <div class="aspect-desc">${note}</div>
+    `;
+    listEl.appendChild(item);
+  });
+
+  renderSplitStory(toCasualIndonesian(st.refleksi, st.name), nick);
+
+  const chartBars = document.getElementById('chartBars');
+  chartBars.innerHTML = '';
+  const filled = [];
+  ROMAN_LIST.forEach(t => {
+    const obj = findStudentInTriwulan(t, st, portalState.activeIndex);
+    const pct = obj?.scores ? calcOverallPercent(obj.scores) : null;
+    if (pct !== null) filled.push({ t, pct });
+    const row = document.createElement('div');
+    row.className = 'bar-item';
+    row.innerHTML = `
+      <span>Triwulan ${t}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct ?? 0}%; background:${TW_COLORS[t]};"></div>
+      </div>
+      <span style="text-align:right;">${pct !== null ? pct + '%' : '-'}</span>
+    `;
+    chartBars.appendChild(row);
+  });
+
+  const sumEl = document.getElementById('chartSummary');
+  if (filled.length >= 2) {
+    const first = filled[0], last = filled[filled.length - 1];
+    const diff = last.pct - first.pct;
+    sumEl.textContent = diff > 2
+      ? `📈 Perkembangan ${nick} naik dari Triwulan ${first.t} (${first.pct}%) ke Triwulan ${last.t} (${last.pct}%).`
+      : diff < -2
+        ? `🤝 Sedikit turun dari Triwulan ${first.t} (${first.pct}%) ke Triwulan ${last.t} (${last.pct}%), mari kita dampingi bersama.`
+        : `✨ Perkembangan ${nick} stabil dari Triwulan ${first.t} (${first.pct}%) hingga Triwulan ${last.t} (${last.pct}%).`;
+  } else {
+    sumEl.textContent = 'Grafik otomatis membandingkan saat data triwulan berikutnya sudah terisi.';
+  }
+
+  document.getElementById('tipsBox').textContent =
+    toCasualIndonesian(st.saran, st.name) ||
+    `Terus temani ${nick} belajar dengan santai di rumah, beri pujian atas usahanya, dan bantu muroja’ah hafalan harian.`;
+}
+
+function sendWhatsAppSummary() {
+  const tw = portalState.activeTriwulan || 'II';
+  const activeList = getStudentsForTriwulan(tw).length ? getStudentsForTriwulan(tw) : (portalState.students || []);
+  const st = activeList[portalState.activeIndex] || activeList[0];
+  if (!st) return;
+  const nick = formatCasualName(st.name);
+  const msg = `Assalamu’alaikum Ayah/Bunda *${st.name}*\nKabar perkembangan *${nick}* (Triwulan ${tw}):\n\n*Cerita di Sekolah:*\n${toCasualIndonesian(st.refleksi, st.name)}\n\n*Saran di Rumah:*\n${toCasualIndonesian(st.saran, st.name)}\n\n— ${portalState.config?.teacher || 'Guru Kelas'}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+loadFromLocalStorage();
+populateSelectors();
+renderView();
+reloadParentData();
+updateTimerUI();
+startTimerLoop();
+</script>
+</body>
+</html>

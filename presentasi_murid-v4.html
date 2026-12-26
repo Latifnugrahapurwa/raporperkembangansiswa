@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentasi Perkembangan Diri (Student-Led Conference) - SD Khalimul Khasan 1</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --accent: #2563eb;
+    --accent-2: #4f46e5;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --radius: 16px;
+    --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.14);
+  }
+
+  body.theme-glass {
+    --bg: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #ecfdf5 100%);
+    --panel: rgba(255, 255, 255, 0.78);
+    --border: rgba(255, 255, 255, 0.75);
+  }
+  body.theme-material {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --border: #e0e0e0;
+    --primary: #0f766e;
+    --accent: #0d9488;
+    --accent-2: #0284c7;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ================= TOPBAR ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #f8fafc;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-text p {
+    margin: 0;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-emerald {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+  }
+  .btn-emerald:hover { background: rgba(16, 185, 129, 0.3); color: #fff; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  .btn-amber {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+  }
+  .btn-amber:hover { background: rgba(245, 158, 11, 0.3); color: #fff; }
+  .btn-outline {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+  }
+  .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+
+  /* ================= LAYOUT ================= */
+  .app-shell {
+    max-width: 1400px;
+    margin: 18px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* ================= SIDEBAR ================= */
+  .sidebar {
+    padding: 14px;
+    position: sticky;
+    top: 74px;
+    max-height: calc(100vh - 92px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sb-status {
+    font-size: 11.5px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    line-height: 1.35;
+  }
+  .sb-status.err {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+  .student-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 2px;
+    max-height: 55vh;
+  }
+  .st-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fff;
+    transition: all 0.14s ease;
+  }
+  .st-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .st-item.active {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border-color: transparent;
+  }
+  .st-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .st-item.active .st-num { background: rgba(255,255,255,0.22); color: #fff; }
+  .st-meta { min-width: 0; flex: 1; }
+  .st-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-nis { font-size: 10.5px; color: #64748b; }
+  .st-item.active .st-nis { color: rgba(255,255,255,0.85); }
+
+  /* ================= MAIN CONTENT ================= */
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .student-banner {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: var(--radius);
+  }
+  .banner-info h2 { margin: 0 0 3px; font-size: 20px; }
+  .banner-info p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .banner-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .role-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .role-tab {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 9px 14px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .role-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .role-tab.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+
+  .panel-body {
+    padding: 20px;
+  }
+  .section-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--primary);
+  }
+  .section-sub {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .field small {
+    font-size: 11px;
+    color: #64748b;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0f172a;
+    background: #fff;
+  }
+  .field textarea { min-height: 82px; resize: vertical; line-height: 1.45; }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+
+  .readonly-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .chip.strong { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .chip.grow { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+  .safe-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+
+  /* ================= PARENT CHECKLIST ================= */
+  .chk-group {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chk-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 2px;
+  }
+  .chk-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    color: #1e293b;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .chk-item:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+  }
+  .chk-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ================= STAGE / SLIDE PRESENTATION ================= */
+  .stage-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .stage-overlay.open { display: flex; }
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stage-progress {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    background: rgba(255,255,255,0.1);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .stage-card {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    padding: 36px 42px;
+    box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    animation: slideFade 0.25s ease;
+  }
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: #eff6ff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .slide-title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.15;
+    color: #0f172a;
+  }
+  .slide-en {
+    margin: 0 0 20px;
+    font-size: 17px;
+    font-style: italic;
+    color: #2563eb;
+    font-weight: 600;
+  }
+  .slide-body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  .stage-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+
+  .kid-big-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #0f172a;
+  }
+  .kid-big-card.highlight {
+    background: #eff6ff;
+    border-color: #93c5fd;
+  }
+  .kid-big-card.green {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+  }
+  .kid-prompt {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+    background: #fffbeb;
+    border: 1px dashed #fbbf24;
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .kid-emoji-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .kid-pill {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    border: 2px solid #86efac;
+  }
+
+
+  body.parent-locked .sidebar,
+  body.parent-locked .top-actions .guru-only,
+  body.parent-locked .role-tabs .guru-only {
+    display: none !important;
+  }
+  body.parent-locked .app-shell {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+  }
+  .online-modal {
+    position: fixed; inset: 0; z-index: 600;
+    background: rgba(15,23,42,0.6);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .online-modal.open { display: flex; }
+  .online-box {
+    background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3); color: #0f172a;
+  }
+  .online-box h3 { margin: 0 0 6px; font-size: 17px; color: var(--primary); }
+  .online-box p { margin: 0 0 12px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+
+  /* ================= RESPONSIVE & PRINT ================= */
+  @media (max-width: 960px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: 280px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stage-card { padding: 24px; }
+    .slide-title { font-size: 24px; }
+  }
+  @media print {
+    .topbar, .sidebar, .role-tabs, .no-print, .stage-overlay { display: none !important; }
+    .app-shell { display: block; padding: 0; margin: 0; }
+    .card { box-shadow: none; border: none; }
+    .student-banner { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">S2</div>
+      <div class="brand-text">
+        <h1>Presentasi Perkembangan Diri — Kelas 2 SD</h1>
+        <p>SD Khalimul Khasan 1 Bilingual School • Terhubung ke Rapor PC (Read-Only)</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-emerald guru-only" onclick="pullFromRaporServer()" title="Tarik data nilai & refleksi terbaru dari api_rapor.php tanpa mengubah file rapor asli">
+        ↻ Tarik Data Rapor (PC)
+      </button>
+      <label class="btn btn-ghost guru-only" style="cursor:pointer;" title="Impor file JSON hasil Backup dari menu Alat di index.html">
+        ⤒ Impor JSON Rapor
+        <input type="file" accept=".json" style="display:none;" onchange="importRaporJSON(event)">
+      </label>
+      <button type="button" class="btn btn-ghost guru-only" onclick="openOnlineConfig()">☁ Online</button>
+      <button type="button" class="btn btn-emerald guru-only" onclick="copyParentLink()">🔗 Link Ortu</button>
+      <button type="button" class="btn btn-amber" onclick="openStageMode()">
+        ▶ Mode Presentasi
+      </button>
+      <button type="button" class="btn btn-ghost" onclick="cycleTheme()" title="Ganti tampilan UI">
+        🎨 Tema
+      </button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        🖨 Cetak
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- SIDEBAR DAFTAR MURID -->
+  <aside class="card sidebar no-print">
+    <div id="syncStatus" class="sb-status">
+      Siap! Klik <strong>Tarik Data Rapor (PC)</strong> saat dibuka di folder XAMPP yang sama dengan <code>index.html</code>, atau gunakan <strong>Impor JSON Rapor</strong>.
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="Cari nama atau NIS murid..." oninput="renderStudentList()">
+    <div id="studentList" class="student-list"></div>
+  </aside>
+
+  <!-- AREA UTAMA -->
+  <main class="main-col">
+    <div class="student-banner">
+      <div class="banner-info">
+        <h2 id="bannerName">Pilih Murid</h2>
+        <p id="bannerSub">NIS - • Kelas 2</p>
+      </div>
+      <div class="banner-badges">
+        <span class="pill" id="bannerTw">Triwulan II</span>
+        <span class="pill" id="bannerSource">Sumber: Contoh Lokal</span>
+      </div>
+    </div>
+
+    <div class="role-tabs no-print">
+      <button type="button" class="role-tab active" data-tab="murid" onclick="switchTab('murid')">1. Cermin Diri (Murid)</button>
+      <button type="button" class="role-tab" data-tab="ortu" onclick="switchTab('ortu')">2. Suara di Rumah (Orang Tua)</button>
+      <button type="button" class="role-tab guru-only" data-tab="kelas" onclick="switchTab('kelas')">3. Jejak di Kelas (Guru Kelas)</button>
+      <button type="button" class="role-tab guru-only" data-tab="agama" onclick="switchTab('agama')">4. Cahaya Akhlak (Guru Agama)</button>
+    </div>
+
+    <section class="card panel-body" id="tabPanel"></section>
+  </main>
+</div>
+
+<!-- MODE PRESENTASI PANGGUNG -->
+<div class="stage-overlay" id="stageOverlay">
+  <div class="stage-top">
+    <div class="stage-progress" id="stageProgress">Slide 1 / 6</div>
+    <div style="display:flex; gap:8px;">
+      <span class="stage-progress" id="stageStudentLabel">ADIBA</span>
+      <button type="button" class="btn btn-ghost" onclick="closeStageMode()">✕ Tutup</button>
+    </div>
+  </div>
+  <div class="stage-card" id="stageCard"></div>
+  <div class="stage-nav">
+    <button type="button" class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button>
+    <button type="button" class="btn btn-primary" onclick="nextSlide()">Berikutnya →</button>
+  </div>
+</div>
+
+
+<div class="online-modal" id="onlineModal">
+  <div class="online-box">
+    <h3>☁ Pengaturan Online (Google Sheets / Hosting)</h3>
+    <p>Tempelkan <strong>URL Web App Google Apps Script</strong> agar isian murid &amp; orang tua bisa dikirim dari mana saja secara online dan tersimpan terpusat.</p>
+    <div class="field" style="margin-bottom:12px;">
+      <label>URL API Online (Apps Script / Server):</label>
+      <input type="url" id="onlineUrlInput" placeholder="https://script.google.com/macros/s/..../exec">
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" onclick="closeOnlineConfig()">Tutup</button>
+      <button type="button" class="btn btn-primary" onclick="saveOnlineConfig()">Simpan &amp; Aktifkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SLC_STORAGE_KEY = 'slc_kk1_pres_v1';
+const API_URL = 'api_rapor.php';
+
+const INDICATORS_META = {
+  RP: { label: 'Rentang Perhatian', group: 'kelas' },
+  PI: { label: 'Pemahaman Instruksi', group: 'kelas' },
+  RM: { label: 'Rentang Memori', group: 'kelas' },
+  PM: { label: 'Pemecahan Masalah', group: 'kelas' },
+  KR: { label: 'Berpikir Kritis', group: 'kelas' },
+  KI: { label: 'Kreativitas / Inovasi', group: 'kelas' },
+  EM: { label: 'Empati', group: 'kelas' },
+  SH: { label: 'Suasana Hati', group: 'kelas' },
+  MO: { label: 'Motivasi', group: 'kelas' },
+  KS: { label: 'Kesabaran', group: 'kelas' },
+  KT: { label: 'Ketangguhan', group: 'kelas' },
+  MK: { label: 'Motorik Kasar', group: 'kelas' },
+  MH: { label: 'Motorik Halus', group: 'kelas' },
+  RE_PSI: { label: 'Perilaku Repetitif', group: 'kelas' },
+  KK: { label: 'Keterampilan / Keluwesan', group: 'kelas' },
+  OT: { label: 'Otoritas / Disiplin', group: 'kelas' },
+  LD: { label: 'Kepemimpinan', group: 'kelas' },
+  AT: { label: 'Altruisme', group: 'kelas' },
+  KO: { label: 'Komunikasi', group: 'kelas' },
+  AQ: { label: 'Kecintaan kepada Al-Qur’an', group: 'agama' },
+  AK: { label: 'Akhlak Terpuji', group: 'agama' },
+  IB: { label: 'Semangat Beribadah', group: 'agama' },
+  KD: { label: 'Kepercayaan Diri Bilingual', group: 'kelas' },
+  SB: { label: 'Semangat Belajar Bilingual', group: 'kelas' },
+  UQ: { label: 'Keunikan', group: 'kelas' },
+  IN: { label: 'Ketertarikan / Hobi', group: 'kelas' },
+  EX: { label: 'Eksplorasi', group: 'kelas' },
+  OB: { label: 'Observatif', group: 'kelas' },
+  RE_EXP: { label: 'Refleksi', group: 'kelas' },
+  SO: { label: 'Solidaritas', group: 'kelas' },
+  FA: { label: 'Keadilan', group: 'kelas' },
+  PH: { label: 'Penghormatan', group: 'kelas' }
+};
+
+let state = {
+  sourceLabel: 'Contoh Lokal',
+  activeTriwulan: 'II',
+  className: '2 (Dua) - Al-Razi',
+  activeIndex: 0,
+  activeTab: 'murid',
+  themeIdx: 0,
+  students: [
+    {
+      name: 'ADIBA SHAKILA RAHMANIA',
+      nis: '202560001',
+      classOverride: '',
+      scores: { RP:'B', PI:'A', RM:'A', PM:'B', KR:'B', KI:'B', EM:'B', SH:'B', MO:'B', KS:'A', KT:'B', MK:'B', MH:'A', RE_PSI:'B', KK:'B', OT:'B', LD:'C', AT:'B', KO:'C', AQ:'B', AK:'B', IB:'B', KD:'B', SB:'B', UQ:'B', IN:'B', EX:'B', OB:'B', RE_EXP:'B', SO:'B', FA:'B', PH:'B' },
+      refleksi: 'Ananda menunjukkan pencapaian yang sangat membanggakan dalam memahami instruksi, daya ingat, kesabaran, serta kerapian motorik halus.',
+      saran: 'Ayah dan Bunda dapat melatih keberanian bercerita dan memimpin kegiatan kecil di rumah.'
+    }
+  ],
+  inputs: {} // keyed by NIS or name: { murid: {...}, ortu: {...}, agamaCatatan: '' }
+};
+
+
+const PARENT_CHECKLIST_OPTIONS = {
+  cekKemandirian: [
+    'Bangun pagi tepat waktu',
+    'Menyiapkan buku & tas sekolah sendiri',
+    'Merapikan mainan / tempat tidur sendiri',
+    'Makan & berpakaian secara mandiri'
+  ],
+  cekAdab: [
+    'Mengucap salam saat masuk/keluar rumah',
+    'Berkata sopan & tidak berteriak',
+    'Mau membantu pekerjaan ringan di rumah',
+    'Menghormati & menyayangi saudara/orang tua'
+  ],
+  cekIbadah: [
+    'Semangat belajar & mengulang hafalan (muroja’ah)',
+    'Tertib melaksanakan shalat 5 waktu bersama',
+    'Membaca doa harian sebelum makan/tidur',
+    'Terbiasa membaca Iqro / Al-Qur’an di rumah'
+  ]
+};
+
+function toggleOrtuCheck(listKey, itemText, isChecked) {
+  const st = state.students[state.activeIndex];
+  const inp = getInput(st);
+  if (!Array.isArray(inp.ortu[listKey])) inp.ortu[listKey] = [];
+  if (isChecked) {
+    if (!inp.ortu[listKey].includes(itemText)) inp.ortu[listKey].push(itemText);
+  } else {
+    inp.ortu[listKey] = inp.ortu[listKey].filter(x => x !== itemText);
+  }
+  saveLocal();
+  if (state.isOnlineMode) saveOnlineDebounced();
+}
+
+function renderChecklistGroup(title, listKey, selectedArr) {
+  const arr = Array.isArray(selectedArr) ? selectedArr : [];
+  const opts = PARENT_CHECKLIST_OPTIONS[listKey] || [];
+  return `
+    <div class="chk-group">
+      <div class="chk-group-title">${title}</div>
+      ${opts.map(opt => {
+        const checked = arr.includes(opt) ? 'checked' : '';
+        const safeOpt = escapeHtml(opt).replace(/'/g, '&#39;');
+        return `
+          <label class="chk-item">
+            <input type="checkbox" ${checked} onchange="toggleOrtuCheck('${listKey}', '${safeOpt}', this.checked)">
+            <span>${escapeHtml(opt)}</span>
+          </label>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function formatOrtuSummary(listArr, extraText) {
+  const parts = [];
+  if (Array.isArray(listArr) && listArr.length > 0) parts.push(listArr.join(', '));
+  if (extraText && extraText.trim()) parts.push(extraText.trim());
+  return parts.length ? parts.join('. ') : 'Belum diisi';
+}
+
+
+const MURID_CHECKLIST_OPTIONS = {
+  cekSuka: [
+    '📚 Membaca cerita',
+    '🔢 Berhitung',
+    '🎨 Menggambar / mewarnai',
+    '🗣️ Bahasa Inggris',
+    '⚽ Olahraga / bermain',
+    '📖 Hafalan Qur’an'
+  ],
+  cekKebiasaan: [
+    '🎒 Merapikan tas sendiri',
+    '⏰ Datang tepat waktu',
+    '🤲 Rajin berdoa',
+    '🤝 Suka membantu teman',
+    '✍️ Semangat belajar'
+  ],
+  cekTantangan: [
+    '🎤 Berani bicara di depan kelas',
+    '📖 Membaca lebih lancar',
+    '🔢 Menghitung lebih teliti',
+    '🤫 Lebih fokus saat belajar'
+  ],
+  cekTarget: [
+    '🌟 Makin rajin belajar',
+    '🕌 Rajin shalat & muroja’ah',
+    '💖 Sayang teman & guru',
+    '👍 Lebih mandiri di rumah'
+  ]
+};
+
+function toggleMuridCheck(listKey, itemText, isChecked) {
+  const st = state.students[state.activeIndex];
+  const inp = getInput(st);
+  if (!Array.isArray(inp.murid[listKey])) inp.murid[listKey] = [];
+  if (isChecked) {
+    if (!inp.murid[listKey].includes(itemText)) inp.murid[listKey].push(itemText);
+  } else {
+    inp.murid[listKey] = inp.murid[listKey].filter(x => x !== itemText);
+  }
+  saveLocal();
+  if (state.isOnlineMode) saveOnlineDebounced();
+}
+
+function renderMuridChecklistGroup(title, listKey, selectedArr) {
+  const arr = Array.isArray(selectedArr) ? selectedArr : [];
+  const opts = MURID_CHECKLIST_OPTIONS[listKey] || [];
+  return `
+    <div class="chk-group">
+      <div class="chk-group-title">${title}</div>
+      ${opts.map(opt => {
+        const checked = arr.includes(opt) ? 'checked' : '';
+        const safeOpt = escapeHtml(opt).replace(/'/g, '&#39;');
+        return `
+          <label class="chk-item" style="font-size:14.5px; padding:8px 10px;">
+            <input type="checkbox" style="width:18px; height:18px;" ${checked} onchange="toggleMuridCheck('${listKey}', '${safeOpt}', this.checked)">
+            <span>${escapeHtml(opt)}</span>
+          </label>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function formatMuridSummary(listArr, extraText, fallback) {
+  const parts = [];
+  if (Array.isArray(listArr) && listArr.length > 0) parts.push(listArr.join(', '));
+  if (extraText && extraText.trim()) parts.push(extraText.trim());
+  return parts.length ? parts.join(' • ') : fallback;
+}
+
+function getKey(st) {
+  return String(st.nis || st.name || 'default').trim();
+}
+
+function getInput(st) {
+  const k = getKey(st);
+  if (!state.inputs[k]) {
+    state.inputs[k] = {
+      murid: {
+        cekSuka: [],
+        cekKebiasaan: [],
+        cekTantangan: [],
+        cekTarget: [],
+        suka: '',
+        tantangan: '',
+        kebiasaanBaru: '',
+        targetDepan: ''
+      },
+      ortu: {
+        cekKemandirian: [],
+        cekAdab: [],
+        cekIbadah: [],
+        kemandirian: '',
+        adabRumah: '',
+        ibadahRumah: '',
+        catatanPrivat: '',
+        modeAmanAnak: true
+      },
+      agamaNote: ''
+    };
+  }
+  return state.inputs[k];
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(SLC_STORAGE_KEY, JSON.stringify({
+      inputs: state.inputs,
+      activeIndex: state.activeIndex,
+      activeTab: state.activeTab,
+      themeIdx: state.themeIdx
+    }));
+  } catch (e) {}
+}
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(SLC_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved.inputs) state.inputs = saved.inputs;
+    if (typeof saved.themeIdx === 'number') {
+      state.themeIdx = saved.themeIdx;
+      applyTheme();
+    }
+  } catch (e) {}
+}
+
+function applyTheme() {
+  const themes = ['', 'theme-glass', 'theme-material'];
+  document.body.className = themes[state.themeIdx % themes.length];
+}
+function cycleTheme() {
+  state.themeIdx = (state.themeIdx + 1) % 3;
+  applyTheme();
+  saveLocal();
+}
+
+function setStatus(msg, isErr = false) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.innerHTML = msg;
+  el.classList.toggle('err', isErr);
+}
+
+function applyRaporData(raporState, sourceName) {
+  if (!raporState || !Array.isArray(raporState.students) || raporState.students.length === 0) {
+    setStatus('Data rapor tidak ditemukan atau daftar siswa kosong.', true);
+    return;
+  }
+  state.students = raporState.students.map(s => ({
+    name: s.name || 'TANPA NAMA',
+    nis: s.nis || '',
+    classOverride: s.classOverride || '',
+    scores: s.scores || {},
+    refleksi: s.refleksi || '',
+    saran: s.saran || ''
+  }));
+  state.activeTriwulan = raporState.activeTriwulan || 'II';
+  state.className = (raporState.config && raporState.config.className) ? raporState.config.className : state.className;
+  state.sourceLabel = sourceName;
+  state.activeIndex = 0;
+  renderAll();
+  setStatus(`Berhasil memuat <strong>${state.students.length} murid</strong> dari ${sourceName} (Triwulan ${state.activeTriwulan}). Data rapor asli tidak diubah.`);
+}
+
+async function pullFromRaporServer() {
+  setStatus('Menghubungi <code>api_rapor.php</code> (mode baca saja)...');
+  try {
+    const res = await fetch(`${API_URL}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+    const json = await res.json();
+    if (!json.ok || !json.data) {
+      throw new Error(json.error || 'Belum ada data tersimpan di server PC.');
+    }
+    applyRaporData(json.data, 'Server PC (api_rapor.php)');
+  } catch (err) {
+    setStatus(`Tidak dapat terhubung ke <code>api_rapor.php</code> (${err.message}). Pastikan file ini satu folder dengan <code>index.html</code> di XAMPP, atau gunakan <strong>Impor JSON Rapor</strong>.`, true);
+  }
+}
+
+function importRaporJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      applyRaporData(parsed, `File ${file.name}`);
+    } catch (err) {
+      setStatus('Format file JSON tidak valid.', true);
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function renderStudentList() {
+  const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+  const wrap = document.getElementById('studentList');
+  wrap.innerHTML = '';
+  state.students.forEach((st, idx) => {
+    if (q && !st.name.toLowerCase().includes(q) && !String(st.nis).toLowerCase().includes(q)) return;
+    const div = document.createElement('div');
+    div.className = 'st-item' + (idx === state.activeIndex ? ' active' : '');
+    div.innerHTML = `
+      <span class="st-num">${idx + 1}</span>
+      <div class="st-meta">
+        <div class="st-name">${escapeHtml(st.name)}</div>
+        <div class="st-nis">NIS ${escapeHtml(st.nis || '-')}</div>
+      </div>
+    `;
+    div.onclick = () => {
+      state.activeIndex = idx;
+      saveLocal();
+      renderAll();
+    };
+    wrap.appendChild(div);
+  });
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.role-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  renderTabPanel();
+  saveLocal();
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+function summarizeScores(scores, groupName) {
+  const strong = [];
+  const good = [];
+  const grow = [];
+  Object.keys(INDICATORS_META).forEach(code => {
+    const meta = INDICATORS_META[code];
+    if (meta.group !== groupName) return;
+    const val = (scores && scores[code]) ? scores[code] : '-';
+    if (val === 'Exceptional' || val === 'A') strong.push(`${meta.label} (${val})`);
+    else if (val === 'B') good.push(`${meta.label} (B)`);
+    else if (val === 'C' || val === 'Defisit') grow.push(`${meta.label} (${val})`);
+  });
+  return { strong, good, grow };
+}
+
+function renderTabPanel() {
+  const st = state.students[state.activeIndex];
+  const inp = getInput(st);
+  const panel = document.getElementById('tabPanel');
+
+  if (state.activeTab === 'murid') {
+    panel.innerHTML = `
+      <h3 class="section-title">1. Cermin Diri — Ceklist Murid (Mudah untuk Kelas 2)</h3>
+      <p class="section-sub">Cukup centang gambar &amp; kalimat yang sesuai dengan dirimu ya! Boleh pilih lebih dari satu.</p>
+      <div class="form-grid">
+        ${renderMuridChecklistGroup('⭐ Yang paling aku suka:', 'cekSuka', inp.murid.cekSuka)}
+        ${renderMuridChecklistGroup('🌟 Kebiasaan baikku sekarang:', 'cekKebiasaan', inp.murid.cekKebiasaan)}
+        ${renderMuridChecklistGroup('💪 Yang masih mau aku latih:', 'cekTantangan', inp.murid.cekTantangan)}
+        ${renderMuridChecklistGroup('🎯 Targetku semester depan:', 'cekTarget', inp.murid.cekTarget)}
+      </div>
+    `;
+  } else if (state.activeTab === 'ortu') {
+    panel.innerHTML = `
+      <h3 class="section-title">2. Suara di Rumah — Ceklist Orang Tua</h3>
+      <p class="section-sub">Cukup centang kebiasaan Ananda yang sudah tampak di rumah. Catatan tambahan bersifat opsional.</p>
+      <label class="safe-toggle">
+        <input type="checkbox" ${inp.ortu.modeAmanAnak ? 'checked' : ''} onchange="updateField('ortu','modeAmanAnak',this.checked)">
+        <span>Mode Aman Anak Aktif — sembunyikan "Catatan Privat Orang Tua" saat Mode Presentasi dibuka.</span>
+      </label>
+      <div class="form-grid">
+        ${renderChecklistGroup('Kemandirian di Rumah', 'cekKemandirian', inp.ortu.cekKemandirian)}
+        ${renderChecklistGroup('Adab & Sikap kepada Keluarga', 'cekAdab', inp.ortu.cekAdab)}
+        ${renderChecklistGroup('Rutinitas Ibadah & Belajar', 'cekIbadah', inp.ortu.cekIbadah)}
+        <div class="chk-group">
+          <div class="chk-group-title">Catatan Tambahan (Opsional)</div>
+          <div class="field">
+            <label>Cerita singkat / apresiasi Ayah &amp; Bunda</label>
+            <textarea style="min-height:60px;" oninput="updateField('ortu','kemandirian',this.value)" placeholder="Opsional: tulis hal positif lainnya...">${escapeHtml(inp.ortu.kemandirian)}</textarea>
+          </div>
+          <div class="field">
+            <label>Catatan privat untuk guru (disembunyikan jika Mode Aman aktif)</label>
+            <textarea style="min-height:60px;" oninput="updateField('ortu','catatanPrivat',this.value)" placeholder="Hal sensitif yang cukup diketahui guru kelas...">${escapeHtml(inp.ortu.catatanPrivat)}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (state.activeTab === 'kelas') {
+    const sum = summarizeScores(st.scores, 'kelas');
+    panel.innerHTML = `
+      <h3 class="section-title">3. Jejak di Kelas — Data Otomatis Guru Kelas</h3>
+      <p class="section-sub">Ditarik otomatis dari aspek 1–4 &amp; 6–9 pada rapor <code>index.html</code> (read-only).</p>
+      <div class="field full" style="margin-bottom:14px;">
+        <label>Kekuatan Menonjol (Exceptional / A)</label>
+        <div class="chip-grid">${sum.strong.length ? sum.strong.map(t => `<span class="chip strong">${escapeHtml(t)}</span>`).join('') : '<small>Belum ada indikator Exceptional/A.</small>'}</div>
+      </div>
+      <div class="field full" style="margin-bottom:14px;">
+        <label>Area Latihan Berikutnya (C / Defisit)</label>
+        <div class="chip-grid">${sum.grow.length ? sum.grow.map(t => `<span class="chip grow">${escapeHtml(t)}</span>`).join('') : '<small>Semua indikator sudah berkembang baik (B atau lebih).</small>'}</div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Refleksi Guru Kelas (dari Rapor)</label>
+          <div class="readonly-box">${escapeHtml(st.refleksi || '-')}</div>
+        </div>
+        <div class="field">
+          <label>Saran Guru Kelas (dari Rapor)</label>
+          <div class="readonly-box">${escapeHtml(st.saran || '-')}</div>
+        </div>
+      </div>
+    `;
+  } else {
+    const sum = summarizeScores(st.scores, 'agama');
+    panel.innerHTML = `
+      <h3 class="section-title">4. Cahaya Akhlak — Data Otomatis Guru Agama</h3>
+      <p class="section-sub">Ditarik otomatis dari aspek 5 (ISLAMIC LITERACY: AQ, AK, IB) pada rapor <code>index.html</code>.</p>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="field full">
+          <label>Ringkasan Capaian Islamic Literacy</label>
+          <div class="chip-grid">
+            ${['AQ','AK','IB'].map(code => {
+              const val = (st.scores && st.scores[code]) ? st.scores[code] : '-';
+              const cls = (val === 'Exceptional' || val === 'A') ? 'strong' : (val === 'C' || val === 'Defisit' ? 'grow' : '');
+              return `<span class="chip ${cls}">${escapeHtml(INDICATORS_META[code].label)}: <strong>${escapeHtml(val)}</strong></span>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="field full">
+          <label>Catatan Singkat Tambahan untuk Presentasi Murid (Opsional)</label>
+          <textarea oninput="updateAgamaNote(this.value)" placeholder="Contoh: Alhamdulillah Ananda semakin tertib saat shalat berjamaah dan semangat muroja'ah...">${escapeHtml(inp.agamaNote)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateField(group, key, val) {
+  const st = state.students[state.activeIndex];
+  const inp = getInput(st);
+  inp[group][key] = val;
+  saveLocal();
+  if (state.isOnlineMode) saveOnlineDebounced();
+}
+function updateAgamaNote(val) {
+  const st = state.students[state.activeIndex];
+  const inp = getInput(st);
+  inp.agamaNote = val;
+  saveLocal();
+}
+
+function renderBanner() {
+  const st = state.students[state.activeIndex];
+  document.getElementById('bannerName').textContent = st.name;
+  document.getElementById('bannerSub').textContent = `NIS ${st.nis || '-'} • ${st.classOverride || state.className}`;
+  document.getElementById('bannerTw').textContent = `Triwulan ${state.activeTriwulan}`;
+  document.getElementById('bannerSource').textContent = `Sumber: ${state.sourceLabel}`;
+}
+
+function renderAll() {
+  renderStudentList();
+  renderBanner();
+  renderTabPanel();
+}
+
+/* ================= STAGE MODE ================= */
+let slideIdx = 0;
+function buildSlides(st) {
+  const inp = getInput(st);
+  const kSum = summarizeScores(st.scores, 'kelas');
+  const aq = st.scores?.AQ || '-';
+  const ak = st.scores?.AK || '-';
+  const ib = st.scores?.IB || '-';
+
+  const topStrength = kSum.strong.length
+    ? kSum.strong.slice(0, 3).map(s => s.split(' (')[0]).join(', ')
+    : 'Rajin dan semangat belajar di kelas';
+
+  const homeItems = [
+    ...(Array.isArray(inp.ortu.cekKemandirian) ? inp.ortu.cekKemandirian : []),
+    ...(Array.isArray(inp.ortu.cekAdab) ? inp.ortu.cekAdab : []),
+    ...(Array.isArray(inp.ortu.cekIbadah) ? inp.ortu.cekIbadah : [])
+  ].slice(0, 4);
+
+  return [
+    {
+      kicker: 'Slide 1 dari 5 • Halo!',
+      title: `Halo, aku ${st.name}! 👋`,
+      en: '“Hello! I am happy to share my story.”',
+      html: `
+        <div class="kid-big-card highlight">
+          Aku siswa <strong>${escapeHtml(st.classOverride || state.className)}</strong>.<br>
+          Hari ini aku mau bercerita tentang diriku!
+        </div>
+        <div class="kid-prompt">🗣️ Panduan bicara: Ucapkan salam, sebut namamu, dan tersenyum ya!</div>
+      `
+    },
+    {
+      kicker: 'Slide 2 dari 5 • Ceritaku',
+      title: 'Aku Suka & Aku Bisa ⭐',
+      en: '“I am proud of myself.”',
+      html: `
+        <div class="kid-big-card">
+          <strong>Yang paling aku suka:</strong><br>
+          ${escapeHtml(formatMuridSummary(inp.murid.cekSuka, inp.murid.suka, 'Belajar dan bermain bersama teman'))}
+        </div>
+        <div class="kid-big-card green">
+          <strong>Kebiasaan baikku sekarang:</strong><br>
+          ${escapeHtml(formatMuridSummary(inp.murid.cekKebiasaan, inp.murid.kebiasaanBaru, 'Merapikan alat tulis sendiri'))}
+        </div>
+      `
+    },
+    {
+      kicker: 'Slide 3 dari 5 • Di Rumah',
+      title: 'Cerita dari Ayah & Bunda 🏠',
+      en: '“At home, I try to be a good kid.”',
+      html: `
+        <div class="kid-big-card">
+          ${homeItems.length
+            ? `<div class="kid-emoji-row">${homeItems.map(i => `<span class="kid-pill">✔ ${escapeHtml(i)}</span>`).join('')}</div>`
+            : 'Aku belajar mandiri dan membantu orang tua di rumah.'}
+        </div>
+        ${(formatMuridSummary(inp.murid.cekTantangan, inp.murid.tantangan, '')) ? `<div class="kid-prompt">💪 Yang masih aku latih: <strong>${escapeHtml(formatMuridSummary(inp.murid.cekTantangan, inp.murid.tantangan, ''))}</strong></div>` : ''}
+      `
+    },
+    {
+      kicker: 'Slide 4 dari 5 • Di Sekolah',
+      title: 'Hebatku di Kelas & Akhlak 🌙',
+      en: '“I try to be kind and do my best.”',
+      html: `
+        <div class="kid-big-card highlight">
+          <strong>Kata Guru Kelas:</strong> Aku hebat di <strong>${escapeHtml(topStrength)}</strong>.
+        </div>
+        <div class="kid-big-card green">
+          <strong>Kata Guru Agama:</strong><br>
+          <div class="kid-emoji-row">
+            <span class="kid-pill">📖 Al-Qur’an: ${escapeHtml(aq)}</span>
+            <span class="kid-pill">🤝 Akhlak: ${escapeHtml(ak)}</span>
+            <span class="kid-pill">🕌 Ibadah: ${escapeHtml(ib)}</span>
+          </div>
+          ${inp.agamaNote ? `<div style="margin-top:10px; font-size:17px;">${escapeHtml(inp.agamaNote)}</div>` : ''}
+        </div>
+      `
+    },
+    {
+      kicker: 'Slide 5 dari 5 • Terima Kasih!',
+      title: 'Targetku Semester Depan 🎯',
+      en: '“Thank you for listening!”',
+      html: `
+        <div class="kid-big-card highlight" style="font-size:24px; text-align:center;">
+          “${escapeHtml(formatMuridSummary(inp.murid.cekTarget, inp.murid.targetDepan, 'Aku mau terus rajin belajar, shalat, dan sayang teman!'))}”
+        </div>
+        <div class="kid-prompt" style="text-align:center;">🗣️ Panduan bicara: Ucapkan <strong>“Terima kasih Ayah, Bunda, dan Bapak/Ibu Guru!”</strong></div>
+      `
+    }
+  ];
+}
+
+function renderSlide() {
+  const st = state.students[state.activeIndex];
+  const slides = buildSlides(st);
+  if (slideIdx < 0) slideIdx = 0;
+  if (slideIdx >= slides.length) slideIdx = slides.length - 1;
+  const s = slides[slideIdx];
+  document.getElementById('stageProgress').textContent = `Slide ${slideIdx + 1} / ${slides.length}`;
+  document.getElementById('stageStudentLabel').textContent = st.name;
+  document.getElementById('stageCard').innerHTML = `
+    <div><span class="slide-kicker">${escapeHtml(s.kicker)}</span></div>
+    <h2 class="slide-title">${escapeHtml(s.title)}</h2>
+    <p class="slide-en">${escapeHtml(s.en)}</p>
+    ${s.html}
+  `;
+}
+
+function openStageMode() {
+  slideIdx = 0;
+  document.getElementById('stageOverlay').classList.add('open');
+  renderSlide();
+}
+function closeStageMode() {
+  document.getElementById('stageOverlay').classList.remove('open');
+}
+function nextSlide() { slideIdx++; renderSlide(); }
+function prevSlide() { slideIdx--; renderSlide(); }
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('stageOverlay').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+  if (e.key === 'Escape') closeStageMode();
+});
+
+
+const ONLINE_URL_KEY = 'slc_online_api_url_v1';
+let onlineTimer = null;
+
+function getOnlineUrl() {
+  return (localStorage.getItem(ONLINE_URL_KEY) || '').trim();
+}
+function openOnlineConfig() {
+  document.getElementById('onlineUrlInput').value = getOnlineUrl();
+  document.getElementById('onlineModal').classList.add('open');
+}
+function closeOnlineConfig() {
+  document.getElementById('onlineModal').classList.remove('open');
+}
+function saveOnlineConfig() {
+  const url = (document.getElementById('onlineUrlInput').value || '').trim();
+  localStorage.setItem(ONLINE_URL_KEY, url);
+  state.isOnlineMode = !!url;
+  closeOnlineConfig();
+  setStatus(url ? 'Mode <strong>Online aktif</strong>! Setiap centang otomatis disiapkan untuk sinkron.' : 'Mode lokal aktif.');
+}
+
+function saveOnlineDebounced() {
+  const url = getOnlineUrl();
+  if (!url) return;
+  clearTimeout(onlineTimer);
+  onlineTimer = setTimeout(async () => {
+    const st = state.students[state.activeIndex];
+    const nis = getKey(st);
+    const payload = { action: 'save', nis: nis, name: st.name, data: getInput(st) };
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      setStatus(`✔ Tersimpan online untuk <strong>${escapeHtml(st.name)}</strong>.`);
+    } catch (e) {
+      setStatus('Gagal mengirim ke server online, tersimpan aman di perangkat ini.', true);
+    }
+  }, 800);
+}
+
+function copyParentLink() {
+  const st = state.students[state.activeIndex];
+  const base = window.location.href.split('?')[0];
+  const nis = encodeURIComponent(getKey(st));
+  const link = `${base}?nis=${nis}&mode=ortu`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      alert(`Link khusus untuk orang tua ${st.name} berhasil disalin!
+
+${link}
+
+Saat link ini dibuka, orang tua hanya bisa melihat & mengisi milik anaknya sendiri.`);
+    }).catch(() => prompt('Salin link khusus orang tua ini:', link));
+  } else {
+    prompt('Salin link khusus orang tua ini:', link);
+  }
+}
+
+function applyParentLockFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode');
+  const nisParam = params.get('nis');
+  if (mode === 'ortu' && nisParam) {
+    document.body.classList.add('parent-locked');
+    const targetIdx = state.students.findIndex(s => getKey(s) === nisParam || String(s.nis) === nisParam);
+    if (targetIdx >= 0) {
+      state.activeIndex = targetIdx;
+    } else {
+      state.students = [{
+        name: `Murid (NIS ${nisParam})`,
+        nis: nisParam,
+        classOverride: state.className,
+        scores: {},
+        refleksi: '',
+        saran: ''
+      }];
+      state.activeIndex = 0;
+    }
+    state.activeTab = 'ortu';
+    setStatus(`Mode Orang Tua aktif untuk <strong>${escapeHtml(state.students[state.activeIndex].name)}</strong>.`);
+  }
+}
+
+state.isOnlineMode = !!getOnlineUrl();
+loadLocal();
+applyParentLockFromUrl();
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Rapor Perkembangan Siswa Triwulan - SD Khalimul Khasan 1 Bilingual School</title>
+<style>
+  :root {
+    --ui-bg: #eef2f6;
+    --ui-panel: #ffffff;
+    --ui-border: #e2e8f0;
+    --ui-border-strong: #cbd5e1;
+    --ui-primary: #1e3a8a;
+    --ui-accent: #2563eb;
+    --ui-accent-end: #4f46e5;
+    --ui-text: #0f172a;
+    --ui-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--ui-bg);
+    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+    color: #000;
+  }
+
+  /* ================= MODERN TOP NAVBAR (NO-PRINT) ================= */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.45);
+    color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .nav-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .nav-logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .nav-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    white-space: nowrap;
+  }
+
+  .nav-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-sync-dot,
+  .sb-sync-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .nav-sync-dot.busy,
+  .sb-sync-dot.busy {
+    background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    animation: navPulse 1s ease-in-out infinite;
+  }
+  .nav-sync-dot.error,
+  .sb-sync-dot.error {
+    background: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+  }
+  @keyframes navPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-group-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 9px;
+    padding: 3px;
+  }
+
+  .nav-seg-btn {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-seg-save svg { color: #34d399; }
+  .nav-seg-save:hover {
+    background: rgba(16, 185, 129, 0.16);
+    color: #ffffff;
+  }
+  .nav-seg-load svg { color: #38bdf8; }
+  .nav-seg-load:hover {
+    background: rgba(56, 189, 248, 0.16);
+    color: #ffffff;
+  }
+
+  .nav-seg-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(148, 163, 184, 0.22);
+    margin: 0 2px;
+  }
+
+  .nav-btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s, color 0.15s;
+  }
+  .nav-btn:active {
+    transform: translateY(0);
+  }
+
+  .nav-btn-teal {
+    background: rgba(20, 184, 166, 0.14);
+    border-color: rgba(45, 212, 191, 0.32);
+    color: #99f6e4;
+  }
+  .nav-btn-teal:hover {
+    background: rgba(20, 184, 166, 0.26);
+    border-color: rgba(45, 212, 191, 0.55);
+    color: #ffffff;
+  }
+
+  .nav-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+  }
+  .nav-btn-ghost:hover,
+  .nav-dropdown.open .nav-btn-ghost {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(148, 163, 184, 0.4);
+    color: #ffffff;
+  }
+
+  .nav-btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .nav-btn-primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-chevron {
+    transition: transform 0.18s ease;
+    opacity: 0.85;
+  }
+  .nav-dropdown.open .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 248px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 18px 38px -8px rgba(15, 23, 42, 0.28), 0 4px 10px -2px rgba(15, 23, 42, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+    z-index: 250;
+  }
+  .nav-dropdown.open .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .nav-dropdown-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    padding: 6px 10px 4px;
+  }
+
+  .nav-dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 5px 6px;
+  }
+
+  .nav-dropdown-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: #0f172a;
+    transition: background 0.14s;
+  }
+  .nav-dropdown-item:hover {
+    background: #f1f5f9;
+  }
+
+  .nav-dd-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dd-blue { background: #eff6ff; color: #2563eb; }
+  .dd-amber { background: #fffbeb; color: #d97706; }
+  .dd-emerald { background: #ecfdf5; color: #059669; }
+  .dd-slate { background: #f1f5f9; color: #475569; }
+
+  .nav-dd-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .nav-dd-text strong {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .nav-dd-text small {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  /* ================= WORKSPACE ================= */
+  .workspace {
+    display: flex;
+    max-width: 1440px;
+    margin: 16px auto;
+    gap: 20px;
+    padding: 0 16px;
+    align-items: flex-start;
+  }
+
+  /* ================= MODERN TABBED SIDEBAR (NO-PRINT) ================= */
+  .sidebar {
+    width: 340px;
+    flex-shrink: 0;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+    position: sticky;
+    top: 75px;
+    max-height: calc(100vh - 91px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ui-text);
+  }
+
+  .sb-header {
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    flex-shrink: 0;
+  }
+
+  .sb-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .sb-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    white-space: nowrap;
+  }
+  .sb-tab:hover {
+    color: #0f172a;
+  }
+  .sb-tab.active {
+    background: #ffffff;
+    color: #1e3a8a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .sb-tab-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    transition: background 0.16s, color 0.16s;
+  }
+  .sb-tab.active .sb-tab-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .sb-tw-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+  }
+  .sb-tw-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    padding-left: 2px;
+  }
+  .sb-tw-pills {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .tw-pill {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    min-width: 30px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .tw-pill:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .tw-pill.active {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  }
+
+  .sb-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    min-height: 0;
+  }
+  .sb-body::-webkit-scrollbar { width: 6px; }
+  .sb-body::-webkit-scrollbar-track { background: transparent; }
+  .sb-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  .sb-body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  .sb-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sb-panel.active {
+    display: flex;
+  }
+
+  .sb-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .sb-search svg {
+    position: absolute;
+    left: 10px;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+  .sb-search input {
+    width: 100%;
+    padding: 8px 30px 8px 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .sb-search input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+  }
+  .sb-search-clear {
+    position: absolute;
+    right: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 5px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .sb-search-clear:hover {
+    color: #334155;
+    background: #e2e8f0;
+  }
+  .sb-search.has-value .sb-search-clear {
+    display: flex;
+  }
+
+  .sb-action-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .sb-csv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .sb-btn {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.14s;
+    background: #ffffff;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .sb-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .sb-btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.35);
+  }
+  .sb-btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    border-color: transparent;
+  }
+  .sb-btn-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+    padding: 7px 11px;
+  }
+  .sb-btn-danger:hover { background: #fee2e2; border-color: #fca5a5; }
+  .sb-btn-emerald {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+  }
+  .sb-btn-emerald:hover { background: #d1fae5; border-color: #6ee7b7; }
+  .sb-btn-sky {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0369a1;
+  }
+  .sb-btn-sky:hover { background: #e0f2fe; border-color: #7dd3fc; }
+
+  .sb-hint {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.38;
+    margin: 0;
+    padding: 0 2px;
+  }
+
+  .student-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .student-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12.5px;
+    background: #ffffff;
+    transition: all 0.14s ease;
+  }
+  .student-item:hover {
+    background: #f8fafc;
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px -4px rgba(37, 99, 235, 0.22);
+  }
+  .student-item.active {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.38);
+  }
+  .student-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .student-item.active .student-num {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+  .student-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .student-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .student-item.active .student-name { color: #ffffff; }
+  .student-badge {
+    font-size: 10.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #64748b;
+  }
+  .student-item.active .student-badge { color: rgba(226, 232, 240, 0.9); }
+  .student-chevron {
+    color: #cbd5e1;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.14s, transform 0.14s;
+  }
+  .student-item:hover .student-chevron,
+  .student-item.active .student-chevron {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+  .student-item.active .student-chevron { color: #ffffff; }
+
+  .student-empty {
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 12px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+  }
+
+  .sb-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sb-section-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #334155;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sb-section-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .si-blue { background: #dbeafe; color: #1d4ed8; }
+  .si-indigo { background: #e0e7ff; color: #4338ca; }
+  .si-amber { background: #fef3c7; color: #b45309; }
+  .si-emerald { background: #d1fae5; color: #047857; }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .form-group { margin-bottom: 0; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 3px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 6.5px 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .form-helper {
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .input-with-eye {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-with-eye input { padding-right: 32px; }
+  .eye-btn {
+    position: absolute;
+    right: 6px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .eye-btn:hover { color: #0f172a; background: #f1f5f9; }
+
+  .sb-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #334155;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .sb-switch {
+    position: relative;
+    width: 34px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  .sb-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sb-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.18s;
+  }
+  .sb-slider::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 2px;
+    top: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.18s;
+  }
+  .sb-switch input:checked + .sb-slider { background: #10b981; }
+  .sb-switch input:checked + .sb-slider::before { transform: translateX(15px); }
+
+  .sb-footer {
+    padding: 9px 12px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .drive-status {
+    font-size: 11px;
+    font-weight: 500;
+    color: #0f766e;
+    line-height: 1.3;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1180px) {
+    .workspace { flex-direction: column; align-items: stretch; }
+    .sidebar { width: 100%; position: static; max-height: 460px; }
+    .preview-area { overflow-x: auto; align-items: flex-start; }
+    .preview-area .sheet { margin: 0 auto; }
+  }
+  @media (max-width: 980px) {
+    .nav-inner { flex-wrap: wrap; gap: 10px; }
+    .nav-actions { flex-wrap: wrap; }
+    .nav-subtitle { display: none; }
+  }
+
+  /* ================= REPORT SHEET (EXACT F4 21cm x 33cm) ================= */
+  .preview-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 40px;
+    min-width: 0;
+  }
+
+  .sheet {
+    width: 21cm;
+    min-height: 33cm;
+    background: #fff;
+    padding: 1.0cm 1.27cm 1.27cm 1.27cm;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    position: relative;
+    font-family: Calibri, Arial, sans-serif;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .kop-container {
+    width: 100%;
+    height: 3.1cm;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kop-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .kop-fallback {
+    width: 100%;
+    height: 100%;
+    border-bottom: 3px solid #bdbdbd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, #ffffff 62%, #e8eefc 62%, #d8e2fa 100%);
+  }
+  .kop-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .kop-shield {
+    width: 68px;
+    height: 78px;
+    background: #dc2626;
+    border: 4px solid #1e3a8a;
+    border-radius: 8px 8px 34px 34px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7px;
+    font-weight: 700;
+    padding: 4px;
+    line-height: 1.1;
+  }
+  .kop-text-main {
+    line-height: 1.08;
+  }
+  .kop-yayasan {
+    color: #283593;
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 13pt;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+  .kop-sd {
+    color: #000;
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .kop-contact {
+    align-self: flex-end;
+    font-size: 8.5pt;
+    color: #111;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .report-title-block {
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .report-title-block .t1 {
+    font-size: 14pt;
+    font-weight: 400;
+    font-family: Calibri, sans-serif;
+  }
+  .report-title-block .t2,
+  .report-title-block .t3 {
+    font-size: 14pt;
+    font-weight: 700;
+    font-family: Calibri, sans-serif;
+  }
+
+  .student-meta {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 12pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .student-meta table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .student-meta td {
+    padding: 1px 0;
+    vertical-align: top;
+  }
+  .meta-input {
+    border: none;
+    border-bottom: 1px dashed transparent;
+    font-family: Calibri, sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #000;
+    background: transparent;
+    width: 100%;
+    padding: 0;
+  }
+  .meta-input:hover, .meta-input:focus {
+    border-bottom-color: #2563eb;
+    outline: none;
+    background: #eff6ff;
+  }
+
+  /* ================= EXACT REPORT TABLE ================= */
+  .rapor-table {
+    width: 18.40cm;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: Calibri, sans-serif;
+    font-size: 10.5pt;
+    color: #000;
+  }
+
+  .rapor-table th, .rapor-table td {
+    border: 1px solid #000000;
+    padding: 3px 5px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+
+  .th-main {
+    background-color: #D0CECE;
+    font-weight: 700;
+    text-align: center;
+    font-size: 10.5pt;
+    white-space: nowrap;
+  }
+
+  .th-sub {
+    background-color: #BF8F00;
+    font-weight: 700;
+    text-align: center;
+    font-size: 10pt;
+    white-space: nowrap;
+    padding: 3px 2px;
+  }
+
+  .col-no { width: 0.95cm; text-align: center; }
+  .col-aspek { width: 2.65cm; text-align: center; font-weight: 700; }
+  .col-indikator { width: 8.50cm; text-align: left; line-height: 1.15; }
+  .col-exc { width: 2.55cm; text-align: center; }
+  .col-a { width: 0.72cm; text-align: center; }
+  .col-b { width: 0.72cm; text-align: center; }
+  .col-c { width: 0.72cm; text-align: center; }
+  .col-def { width: 1.59cm; text-align: center; }
+
+  .rapor-table th.col-indikator { text-align: center; }
+  .rapor-table th.col-no,
+  .rapor-table td.col-no,
+  .rapor-table th.col-a,
+  .rapor-table th.col-b,
+  .rapor-table th.col-c { padding: 3px 2px; }
+  .rapor-table th.col-aspek,
+  .rapor-table th.col-exc,
+  .rapor-table th.col-def { padding: 3px 3px; }
+  .rapor-table td.col-aspek { font-size: 9.5pt; padding: 3px 3px; }
+
+  .ind-title {
+    font-weight: 700;
+    font-size: 10.5pt;
+  }
+  .ind-desc {
+    font-weight: 400;
+    font-size: 9.5pt;
+  }
+
+  .grade-cell {
+    background-color: #FFD965;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    font-family: 'Noto Sans Symbols', 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 2px 0 !important;
+    transition: filter 0.1s;
+  }
+  .grade-cell:hover {
+    filter: brightness(0.93);
+  }
+
+  /* ================= REFLEKSI & SARAN ================= */
+  .narrative-wrapper {
+    width: 17.94cm;
+    margin: 14px auto 0 auto;
+    padding-left: 1.19cm;
+  }
+
+  .narrative-label {
+    font-family: Aharoni, 'Arial Black', Calibri, sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .narrative-box {
+    width: 100%;
+    font-family: Calibri, sans-serif;
+    font-size: 12pt;
+    line-height: 1.3;
+    text-align: justify;
+    color: #000;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    padding: 8px 10px;
+    min-height: 110px;
+    white-space: pre-wrap;
+    background: #ffffff;
+  }
+  .narrative-box:hover, .narrative-box:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    background: #f8fafc;
+    outline: none;
+  }
+
+  .spacer-mid {
+    height: 16px;
+  }
+
+  /* ================= SIGNATURE BLOCK ================= */
+  .signature-table {
+    width: 18.39cm;
+    margin: 22px auto 0 auto;
+    border-collapse: collapse;
+    font-family: 'Times New Roman', serif;
+    font-size: 12pt;
+    color: #000;
+  }
+  .signature-table td {
+    border: none;
+    text-align: center;
+    vertical-align: top;
+    padding: 2px 4px;
+  }
+  .sig-space {
+    height: 62px;
+  }
+  .sig-name {
+    font-weight: 700;
+  }
+
+  .mini-regen-btn {
+    font-family: Calibri, sans-serif;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    border-radius: 4px;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+  .mini-regen-btn:hover {
+    background: #bae6fd;
+  }
+
+  /* ================= PRINT STYLES ================= */
+  @page {
+    size: 21cm 33cm;
+    margin: 0;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .toolbar, .sidebar, .mini-regen-btn, .no-print {
+      display: none !important;
+    }
+    .workspace {
+      display: block;
+      margin: 0;
+      padding: 0;
+      max-width: none;
+    }
+    .preview-area {
+      display: block;
+      padding: 0;
+      gap: 0;
+      overflow: visible;
+    }
+    .sheet {
+      width: 21cm;
+      height: 33cm;
+      min-height: 33cm;
+      margin: 0;
+      padding: 1.0cm 1.27cm 1.27cm 1.27cm;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .meta-input, .narrative-box {
+      border: none !important;
+      background: transparent !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar no-print">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          <path d="m9 9.5 2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <div class="nav-title-row">
+          <span class="nav-title">Rapor Perkembangan Siswa</span>
+          <span class="nav-badge" id="navTwBadge">TW II</span>
+        </div>
+        <div class="nav-subtitle">
+          <span class="nav-sync-dot" id="navSyncDot" title="Status Server XAMPP"></span>
+          <span>SD Khalimul Khasan 1 • Server Lokal XAMPP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="nav-group-pill" role="group" aria-label="Sinkronisasi Server PC">
+        <button type="button" class="nav-seg-btn nav-seg-save" onclick="syncToGoogleDrive()" title="Simpan perubahan ke Server PC (XAMPP)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span>Simpan PC</span>
+        </button>
+        <span class="nav-seg-divider" aria-hidden="true"></span>
+        <button type="button" class="nav-seg-btn nav-seg-load" onclick="loadFromGoogleDrive()" title="Muat data terbaru dari Server PC (XAMPP)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span>Muat PC</span>
+        </button>
+      </div>
+
+      <button type="button" class="nav-btn nav-btn-teal" onclick="openParentPortal()" title="Buka Portal Orang Tua di tab baru">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+          <path d="M12 18h.01"/>
+        </svg>
+        <span>Portal Ortu</span>
+      </button>
+
+      <div class="nav-dropdown" id="navToolsDropdown">
+        <button type="button" class="nav-btn nav-btn-ghost" id="navToolsBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleToolbarMenu(event)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <span>Alat</span>
+          <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="nav-dropdown-menu" id="navToolsMenu" role="menu">
+          <div class="nav-dropdown-label">Dokumen &amp; Narasi</div>
+
+          <label class="nav-dropdown-item" role="menuitem">
+            <span class="nav-dd-icon dd-blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Upload Kop Surat</strong>
+              <small>Ganti gambar header rapor</small>
+            </span>
+            <input type="file" id="kopUpload" accept="image/*" style="display:none;" onchange="handleKopUpload(event); closeToolbarMenu();">
+          </label>
+
+          <button type="button" class="nav-dropdown-item" role="menuitem" onclick="regenerateNarrative(true); closeToolbarMenu();">
+            <span class="nav-dd-icon dd-amber">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Reset Narasi Otomatis</strong>
+              <small>Susun ulang refleksi &amp; saran</small>
+            </span>
+          </button>
+
+          <div class="nav-dropdown-divider"></div>
+          <div class="nav-dropdown-label">Cadangan Data</div>
+
+          <button type="button" class="nav-dropdown-item" role="menuitem" onclick="exportJSON(); closeToolbarMenu();">
+            <span class="nav-dd-icon dd-emerald">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Backup JSON</strong>
+              <small>Unduh salinan semua triwulan</small>
+            </span>
+          </button>
+
+          <label class="nav-dropdown-item" role="menuitem">
+            <span class="nav-dd-icon dd-slate">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" x2="12" y1="3" y2="15"/>
+              </svg>
+            </span>
+            <span class="nav-dd-text">
+              <strong>Restore JSON</strong>
+              <small>Pulihkan data dari file .json</small>
+            </span>
+            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event); closeToolbarMenu();">
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="nav-btn nav-btn-primary" onclick="window.print()" title="Cetak rapor atau simpan ke PDF ukuran F4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/>
+          <rect x="6" y="14" width="12" height="8" rx="1"/>
+        </svg>
+        <span>Cetak / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- SIDEBAR MODERN DENGAN TAB SISWA & PENGATURAN -->
+  <aside class="sidebar no-print">
+    <div class="sb-header">
+      <div class="sb-tabs" role="tablist" aria-label="Menu Panel Samping">
+        <button type="button" class="sb-tab active" id="tabBtnSiswa" role="tab" aria-selected="true" aria-controls="panelSiswa" onclick="switchSidebarTab('siswa')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Siswa</span>
+          <span class="sb-tab-count" id="studentCountLabel">21</span>
+        </button>
+
+        <button type="button" class="sb-tab" id="tabBtnPengaturan" role="tab" aria-selected="false" aria-controls="panelPengaturan" onclick="switchSidebarTab('pengaturan')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </div>
+
+      <div class="sb-tw-bar">
+        <span class="sb-tw-label">Triwulan</span>
+        <div class="sb-tw-pills" role="group" aria-label="Pilih Triwulan Cepat">
+          <button type="button" class="tw-pill" data-tw="I" onclick="selectTriwulanQuick('I')">I</button>
+          <button type="button" class="tw-pill active" data-tw="II" onclick="selectTriwulanQuick('II')">II</button>
+          <button type="button" class="tw-pill" data-tw="III" onclick="selectTriwulanQuick('III')">III</button>
+          <button type="button" class="tw-pill" data-tw="IV" onclick="selectTriwulanQuick('IV')">IV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-body">
+      <!-- TAB 1: SISWA -->
+      <div class="sb-panel active" id="panelSiswa" role="tabpanel" aria-labelledby="tabBtnSiswa">
+        <div class="sb-search" id="studentSearchWrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="studentSearchInput" placeholder="Cari nama atau NIS siswa..." oninput="onStudentSearchInput()">
+          <button type="button" class="sb-search-clear" title="Bersihkan pencarian" onclick="clearStudentSearch()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sb-action-grid">
+          <button type="button" class="sb-btn sb-btn-primary" onclick="addNewStudent()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="M12 5v14"/>
+            </svg>
+            <span>Tambah Siswa</span>
+          </button>
+          <button type="button" class="sb-btn sb-btn-danger" onclick="deleteSelectedStudent()" title="Hapus siswa yang sedang dipilih">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/>
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+            <span>Hapus</span>
+          </button>
+        </div>
+
+        <div class="sb-csv-grid">
+          <button type="button" class="sb-btn sb-btn-emerald" onclick="exportStudentsCSV()" title="Export daftar siswa ke Excel/CSV">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <label class="sb-btn sb-btn-sky" style="cursor:pointer;" title="Import daftar siswa dari Excel/CSV">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" x2="12" y1="3" y2="15"/>
+            </svg>
+            <span>Import CSV</span>
+            <input type="file" accept=".csv,.txt" style="display:none;" onchange="importStudentsCSV(event)">
+          </label>
+        </div>
+
+        <p class="sb-hint">Klik siswa untuk membuka lembar nilai. Nama &amp; NIS bisa diubah langsung di lembar rapor.</p>
+
+        <div class="student-list" id="studentList"></div>
+      </div>
+
+      <!-- TAB 2: PENGATURAN -->
+      <div class="sb-panel" id="panelPengaturan" role="tabpanel" aria-labelledby="tabBtnPengaturan">
+        <div class="sb-section">
+          <div class="sb-section-head">
+            <span class="sb-section-icon si-blue">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </span>
+            <span>Identitas Laporan</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgTriwulan">Periode Triwulan (I – IV)</label>
+            <select id="cfgTriwulan" onchange="handleTriwulanChange()">
+              <option value="I">Triwulan I</option>
+              <option value="II">Triwulan II</option>
+              <option value="III">Triwulan III</option>
+              <option value="IV">Triwulan IV</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgTitle">Judul Laporan</label>
+            <input type="text" id="cfgTitle" oninput="updateGlobalConfig()">
+          </div>
+          <div class="form-group">
+            <label for="cfgSchool">Nama Sekolah</label>
+            <input type="text" id="cfgSchool" oninput="updateGlobalConfig()">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cfgYear">Tahun Ajaran</label>
+              <input type="text" id="cfgYear" oninput="updateGlobalConfig()">
+            </div>
+            <div class="form-group">
+              <label for="cfgClass">Kelas</label>
+              <input type="text" id="cfgClass" oninput="updateGlobalConfig()">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cfgDate">Tempat &amp; Tanggal Rapor</label>
+            <input type="text" id="cfgDate" oninput="updateGlobalConfig()">
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">
+            <span class="sb-section-icon si-indigo">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </span>
+            <span>Penanda Tangan</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgPrincipal">Nama Kepala Sekolah</label>
+            <input type="text" id="cfgPrincipal" oninput="updateGlobalConfig()">
+          </div>
+          <div class="form-group">
+            <label for="cfgPrincipalNiy">NIY Kepala Sekolah</label>
+            <input type="text" id="cfgPrincipalNiy" oninput="updateGlobalConfig()">
+          </div>
+          <div class="form-group">
+            <label for="cfgTeacher">Nama Guru Kelas</label>
+            <input type="text" id="cfgTeacher" oninput="updateGlobalConfig()">
+          </div>
+          <div class="form-group">
+            <label for="cfgTeacherNiy">NIY Guru Kelas</label>
+            <input type="text" id="cfgTeacherNiy" oninput="updateGlobalConfig()">
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">
+            <span class="sb-section-icon si-amber">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+            </span>
+            <span>Asisten Narasi AI</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgGeminiKey">Gemini API Key</label>
+            <div class="input-with-eye">
+              <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." oninput="updateGlobalConfig()">
+              <button type="button" class="eye-btn" onclick="toggleGeminiKeyVisibility()" title="Tampilkan / sembunyikan API Key">
+                <svg id="eyeIconOpen" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="form-helper">Dapatkan gratis di Google AI Studio. Disimpan lokal di browser ini.</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-section-head">
+            <span class="sb-section-icon si-emerald">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                <line x1="6" y1="6" x2="6.01" y2="6"/>
+                <line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+            </span>
+            <span>Server Lokal XAMPP</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cfgDriveUrl">Endpoint API (otomatis <code>api_rapor.php</code>)</label>
+            <input type="text" id="cfgDriveUrl" placeholder="api_rapor.php" oninput="updateDriveUrl()">
+          </div>
+
+          <label class="sb-switch-row">
+            <span>Sinkron otomatis tiap 5 detik</span>
+            <span class="sb-switch">
+              <input type="checkbox" id="cfgAutoPoll" checked onchange="toggleAutoPoll()">
+              <span class="sb-slider"></span>
+            </span>
+          </label>
+
+          <div class="sb-csv-grid">
+            <button type="button" class="sb-btn sb-btn-emerald" onclick="syncToGoogleDrive()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+              </svg>
+              <span>Simpan PC</span>
+            </button>
+            <button type="button" class="sb-btn sb-btn-sky" onclick="loadFromGoogleDrive()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              </svg>
+              <span>Muat PC</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <span class="sb-sync-dot" id="sidebarSyncDot"></span>
+      <div id="driveStatus" class="drive-status" title="Status Server XAMPP">Status: Mode Server XAMPP siap</div>
+    </div>
+  </aside>
+
+  <!-- AREA LEMBAR RAPOR (HALAMAN 1 & HALAMAN 2) -->
+  <main class="preview-area">
+    <!-- ==================== HALAMAN 1 ==================== -->
+    <section class="sheet" id="page1">
+      <div class="kop-container" id="kopPage1"></div>
+
+      <div class="report-title-block">
+        <div class="t1" id="viewTitle">LAPORAN PERKEMBANGAN SISWA TRIWULAN II</div>
+        <div class="t2" id="viewSchool">SD KHALIMUL KHASAN 1 BILINGUAL SCHOOL</div>
+        <div class="t3" id="viewYear">TAHUN AJARAN 2026/2027</div>
+      </div>
+
+      <div class="student-meta">
+        <table>
+          <tr>
+            <td style="width: 3.1cm;">Nama Siswa</td>
+            <td style="width: 0.3cm;">:</td>
+            <td><input type="text" class="meta-input" id="inputStudentName" oninput="updateStudentMeta()"></td>
+          </tr>
+          <tr>
+            <td>NIS</td>
+            <td>:</td>
+            <td><input type="text" class="meta-input" id="inputStudentNis" oninput="updateStudentMeta()"></td>
+          </tr>
+          <tr>
+            <td>Kelas</td>
+            <td>:</td>
+            <td><input type="text" class="meta-input" id="inputStudentClass" oninput="updateStudentClassOverride()"></td>
+          </tr>
+        </table>
+      </div>
+
+      <table class="rapor-table" id="tablePage1">
+        <colgroup>
+          <col class="col-no">
+          <col class="col-aspek">
+          <col class="col-indikator">
+          <col class="col-exc">
+          <col class="col-a">
+          <col class="col-b">
+          <col class="col-c">
+          <col class="col-def">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="th-main col-no" rowspan="2">NO.</th>
+            <th class="th-main col-aspek" rowspan="2">ASPEK</th>
+            <th class="th-main col-indikator" rowspan="2">INDIKATOR KEBERHASILAN</th>
+            <th class="th-main" colspan="5">PENILAIAN</th>
+          </tr>
+          <tr>
+            <th class="th-sub col-exc">Exceptional</th>
+            <th class="th-sub col-a">A</th>
+            <th class="th-sub col-b">B</th>
+            <th class="th-sub col-c">C</th>
+            <th class="th-sub col-def">Defisit</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyPage1"></tbody>
+      </table>
+    </section>
+
+    <!-- ==================== HALAMAN 2 ==================== -->
+    <section class="sheet" id="page2">
+      <table class="rapor-table" id="tablePage2" style="margin-top: 4px;">
+        <colgroup>
+          <col class="col-no">
+          <col class="col-aspek">
+          <col class="col-indikator">
+          <col class="col-exc">
+          <col class="col-a">
+          <col class="col-b">
+          <col class="col-c">
+          <col class="col-def">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="th-main col-no" rowspan="2">NO.</th>
+            <th class="th-main col-aspek" rowspan="2">ASPEK</th>
+            <th class="th-main col-indikator" rowspan="2">INDIKATOR KEBERHASILAN</th>
+            <th class="th-main" colspan="5">PENILAIAN</th>
+          </tr>
+          <tr>
+            <th class="th-sub col-exc">Exceptional</th>
+            <th class="th-sub col-a">A</th>
+            <th class="th-sub col-b">B</th>
+            <th class="th-sub col-c">C</th>
+            <th class="th-sub col-def">Defisit</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyPage2"></tbody>
+      </table>
+
+    </section>
+
+    <!-- ==================== HALAMAN 3 ==================== -->
+    <section class="sheet" id="page3">
+      <div class="narrative-wrapper">
+        <div class="narrative-label">
+          <span>Refleksi:</span>
+          <div style="display:flex; gap:6px;" class="no-print">
+            <button type="button" class="mini-regen-btn" id="btnGenAI" style="background:#fef3c7; color:#92400e; border-color:#fde68a;" onclick="generateNarrativeWithAI()">✨ Generate AI</button>
+            <button type="button" class="mini-regen-btn" onclick="regenerateNarrative(true)">↻ Perbarui Otomatis dari Centang</button>
+          </div>
+        </div>
+        <div class="narrative-box" id="boxRefleksi" contenteditable="true" oninput="saveManualNarrative()"></div>
+
+        <div class="spacer-mid"></div>
+
+        <div class="narrative-label">
+          <span>Saran:</span>
+        </div>
+        <div class="narrative-box" id="boxSaran" contenteditable="true" oninput="saveManualNarrative()"></div>
+      </div>
+
+
+
+
+      <table class="signature-table">
+        <tr>
+          <td style="width: 8.68cm;">
+            Mengetahui,<br>
+            Kepala Sekolah
+            <div class="sig-space"></div>
+            <div class="sig-name" id="viewPrincipal">Rina Shanty Pratiwi, S.Pd</div>
+            <div class="sig-name" id="viewPrincipalNiy">NIY. 91050107202022</div>
+          </td>
+          <td style="width: 1.61cm;"></td>
+          <td style="width: 6.75cm;">
+            <span id="viewDate">Kalibening, 19 Desember 2026</span><br>
+            Guru Kelas
+            <div class="sig-space"></div>
+            <div class="sig-name" id="viewTeacher">Rizky Wijayanto, S.Pd., Gr.</div>
+            <div class="sig-name" id="viewTeacherNiy">NIY. 94102606262064</div>
+          </td>
+          <td style="width: 1.35cm;"></td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+const EMBEDDED_KOP_IMAGE = null;
+const SIDEBAR_TAB_KEY = 'rapor_sidebar_tab_v1';
+
+// ================= DROPDOWN MENU TOPBAR =================
+function toggleToolbarMenu(event) {
+  event.stopPropagation();
+  const dd = document.getElementById('navToolsDropdown');
+  const btn = document.getElementById('navToolsBtn');
+  if (!dd) return;
+  const isOpen = dd.classList.toggle('open');
+  if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+}
+
+function closeToolbarMenu() {
+  const dd = document.getElementById('navToolsDropdown');
+  const btn = document.getElementById('navToolsBtn');
+  if (dd) dd.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('navToolsDropdown');
+  if (dd && !dd.contains(e.target)) closeToolbarMenu();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeToolbarMenu();
+});
+
+// ================= SIDEBAR TABS, SEARCH & QUICK TRIWULAN =================
+function switchSidebarTab(tabName) {
+  const isSiswa = tabName !== 'pengaturan';
+  const btnSiswa = document.getElementById('tabBtnSiswa');
+  const btnPeng = document.getElementById('tabBtnPengaturan');
+  const panelSiswa = document.getElementById('panelSiswa');
+  const panelPeng = document.getElementById('panelPengaturan');
+
+  if (btnSiswa) {
+    btnSiswa.classList.toggle('active', isSiswa);
+    btnSiswa.setAttribute('aria-selected', String(isSiswa));
+  }
+  if (btnPeng) {
+    btnPeng.classList.toggle('active', !isSiswa);
+    btnPeng.setAttribute('aria-selected', String(!isSiswa));
+  }
+  if (panelSiswa) panelSiswa.classList.toggle('active', isSiswa);
+  if (panelPeng) panelPeng.classList.toggle('active', !isSiswa);
+
+  try {
+    localStorage.setItem(SIDEBAR_TAB_KEY, isSiswa ? 'siswa' : 'pengaturan');
+  } catch (e) {}
+}
+
+function restoreSidebarTab() {
+  try {
+    const saved = localStorage.getItem(SIDEBAR_TAB_KEY);
+    if (saved === 'pengaturan' || saved === 'siswa') {
+      switchSidebarTab(saved);
+    }
+  } catch (e) {}
+}
+
+function selectTriwulanQuick(tw) {
+  const selectEl = document.getElementById('cfgTriwulan');
+  if (!selectEl || selectEl.value === tw) return;
+  selectEl.value = tw;
+  handleTriwulanChange();
+}
+
+function onStudentSearchInput() {
+  const input = document.getElementById('studentSearchInput');
+  const wrap = document.getElementById('studentSearchWrap');
+  if (wrap && input) {
+    wrap.classList.toggle('has-value', input.value.trim().length > 0);
+  }
+  renderStudentListOnly();
+}
+
+function clearStudentSearch() {
+  const input = document.getElementById('studentSearchInput');
+  const wrap = document.getElementById('studentSearchWrap');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  if (wrap) wrap.classList.remove('has-value');
+  renderStudentListOnly();
+}
+
+function toggleGeminiKeyVisibility() {
+  const input = document.getElementById('cfgGeminiKey');
+  const icon = document.getElementById('eyeIconOpen');
+  if (!input) return;
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  if (icon) {
+    icon.innerHTML = isHidden
+      ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>'
+      : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+
+// ================= STRUKTUR INDIKATOR & WARNA PERSIS DOKUMEN ASLI =================
+const INDICATORS = [
+  // HALAMAN 1 (Row 0 - 17)
+  { id: 'RP', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 6, showAspek: true,
+    title: 'Rentang Perhatian (RP)', desc: '(kefokusan menerima pembelajaran)',
+    reflHigh: 'memiliki fokus dan rentang perhatian yang sangat baik selama mengikuti kegiatan pembelajaran di kelas',
+    reflMid: 'menunjukkan kefokusan yang cukup baik dalam mengikuti alur pembelajaran di kelas',
+    saranLow: 'melatih fokus secara bertahap melalui aktivitas belajar singkat yang bebas dari distraksi di rumah' },
+  { id: 'PI', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 0, showAspek: false,
+    title: 'Pemahaman Instruksi (PI)', desc: '(Memahami instruksi / penjelasan yang diberikan)',
+    reflHigh: 'mampu memahami instruksi dan penjelasan guru dengan cepat serta menerapkannya secara tepat',
+    reflMid: 'mampu memahami instruksi yang diberikan dengan baik saat menyelesaikan tugas',
+    saranLow: 'membiasakan Ananda mengulang kembali instruksi sederhana dengan bahasanya sendiri sebelum mengerjakan tugas' },
+  { id: 'RM', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 0, showAspek: false,
+    title: 'Rentang Memori (RM)', desc: '(Menghapal / mengingat informasi)',
+    reflHigh: 'memiliki daya ingat yang kuat dalam menghafal serta mengingat kembali materi pembelajaran',
+    reflMid: 'menunjukkan kemampuan mengingat informasi dan materi pelajaran dengan baik',
+    saranLow: 'mengajak Ananda mengulang materi pelajaran secara berkala melalui permainan ingatan atau tanya jawab santai' },
+  { id: 'PM', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 0, showAspek: false,
+    title: 'Pemecahan Masalah (PM)', desc: '(Kemampuan memecahkan kasus / permasalahan)',
+    reflHigh: 'terampil menganalisis dan menemukan solusi tepat ketika menghadapi persoalan belajar',
+    reflMid: 'mampu menyelesaikan permasalahan sederhana dengan bimbingan yang terarah',
+    saranLow: 'memberikan kesempatan Ananda mencari solusi sendiri pada tantangan ringan sehari-hari sebelum dibantu' },
+  { id: 'KR', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 0, showAspek: false,
+    title: 'Berpikir kritis (KR)', desc: '(Memeriksa, meneliti, mengamati secara jeli)',
+    reflHigh: 'menunjukkan ketelitian tinggi dalam memeriksa, meneliti, dan mengamati informasi secara jeli',
+    reflMid: 'mulai menunjukkan inisiatif untuk memeriksa dan mengamati berbagai hal secara lebih teliti',
+    saranLow: 'mengajak Ananda berdiskusi dengan pertanyaan terbuka agar terbiasa meneliti suatu hal lebih mendalam' },
+  { id: 'KI', page: 1, no: '1', aspek: 'KOGNITIF', color: '#F7CBAC', rowspan: 0, showAspek: false,
+    title: 'Kreativitas / Inovasi (KI)', desc: '(Memunculkan ide / gagasan baru, imajinasi)',
+    reflHigh: 'kaya akan ide kreatif dan imajinasi positif dalam menghasilkan karya maupun gagasan baru',
+    reflMid: 'mampu menuangkan ide dan imajinasi dengan baik dalam aktivitas kelas',
+    saranLow: 'menyediakan ruang eksplorasi kreatif seperti menggambar, menyusun cerita, atau membuat prakarya di rumah' },
+
+  { id: 'EM', page: 1, no: '2', aspek: 'AFEKTIF', color: '#FF6699', rowspan: 5, showAspek: true,
+    title: 'Empati (EM)', desc: '(Kemampuan memahami perasaan orang lain)',
+    reflHigh: 'memiliki kepekaan dan empati yang hangat terhadap perasaan teman-teman di sekitarnya',
+    reflMid: 'mampu memahami perasaan orang lain dan bersikap ramah dalam pergaulan sehari-hari',
+    saranLow: 'mengajak Ananda berdiskusi tentang perasaan orang lain melalui cerita atau kejadian sehari-hari' },
+  { id: 'SH', page: 1, no: '2', aspek: 'AFEKTIF', color: '#FF6699', rowspan: 0, showAspek: false,
+    title: 'Suasana Hati (SH)', desc: '(Kemampuan menjaga stabilitas suasana hati)',
+    reflHigh: 'mampu menjaga kestabilan suasana hati dengan sangat baik sehingga siap belajar di berbagai kondisi',
+    reflMid: 'menunjukkan kestabilan suasana hati yang baik selama mengikuti aktivitas sekolah',
+    saranLow: 'pendekatan yang hangat dan komunikasi terbuka dari keluarga akan membantu Ananda mengungkapkan perasaan sedih atau kecewanya dengan nyaman' },
+  { id: 'MO', page: 1, no: '2', aspek: 'AFEKTIF', color: '#FF6699', rowspan: 0, showAspek: false,
+    title: 'Motivasi (MO)', desc: '(Terjaga semangatnya di setiap situasi)',
+    reflHigh: 'memiliki motivasi belajar yang tinggi dan antusiasme yang terjaga di setiap situasi',
+    reflMid: 'menjaga semangat belajar dengan baik dalam mengikuti rangkaian kegiatan di kelas',
+    saranLow: 'memberikan apresiasi positif atas setiap usaha kecil Ananda agar semangat belajarnya terus tumbuh' },
+  { id: 'KS', page: 1, no: '2', aspek: 'AFEKTIF', color: '#FF6699', rowspan: 0, showAspek: false,
+    title: 'Kesabaran (KS)', desc: '(Menjaga diri dari emosi yang meledak-ledak)',
+    reflHigh: 'sangat sabar dan mampu mengendalikan emosi dengan tenang ketika menghadapi situasi kurang nyaman',
+    reflMid: 'mampu mengendalikan diri dan menjaga kesabaran dengan baik saat berinteraksi dengan teman',
+    saranLow: 'melatih teknik menenangkan diri (seperti menarik napas dalam) ketika Ananda mulai merasa kesal' },
+  { id: 'KT', page: 1, no: '2', aspek: 'AFEKTIF', color: '#FF6699', rowspan: 0, showAspek: false,
+    title: 'Ketangguhan (KT)', desc: '(Mampu bangkit dari kegagalan / kesedihan)',
+    reflHigh: 'menunjukkan ketangguhan mental yang baik dan cepat bangkit kembali saat mengalami kesulitan',
+    reflMid: 'mampu bangkit dari rasa kecewa atau kesulitan dengan pendampingan positif',
+    saranLow: 'mendampingi Ananda memaknai kesalahan sebagai bagian dari proses belajar agar tidak mudah menyerah' },
+
+  { id: 'MK', page: 1, no: '3', aspek: 'PSIKOMOTOR', color: '#A8D08D', rowspan: 4, showAspek: true,
+    title: 'Motorik Kasar (MK)', desc: '(Keseimbangan, melompat, berlari)',
+    reflHigh: 'memiliki koordinasi motorik kasar, keseimbangan, dan kelincahan gerak yang sangat optimal',
+    reflMid: 'menunjukkan perkembangan gerak motorik kasar yang seimbang dan aktif',
+    saranLow: 'melibatkan Ananda dalam aktivitas fisik luar ruang seperti berlari, melompat, atau berolahraga bersama keluarga' },
+  { id: 'MH', page: 1, no: '3', aspek: 'PSIKOMOTOR', color: '#A8D08D', rowspan: 0, showAspek: false,
+    title: 'Motorik Halus (MH)', desc: '(Menggambar sesuai pola, menulis rapi)',
+    reflHigh: 'terampil dalam koordinasi motorik halus dengan hasil tulisan yang rapi dan gambar sesuai pola',
+    reflMid: 'menunjukkan kerapian yang baik dalam menulis maupun menggambar sesuai pola',
+    saranLow: 'melatih keterampilan motorik halus melalui kegiatan mewarnai, menggunting, atau latihan menulis rapi' },
+  { id: 'RE_PSI', page: 1, no: '3', aspek: 'PSIKOMOTOR', color: '#A8D08D', rowspan: 0, showAspek: false,
+    title: 'Perilaku Repetitif (RE)', desc: '(Mengendalikan diri dari perilaku berulang yang tidak perlu)',
+    reflHigh: 'mampu mengendalikan gerak tubuh dengan tenang dan terarah selama kegiatan berlangsung',
+    reflMid: 'mampu mengendalikan diri dari perilaku berulang yang tidak diperlukan saat belajar',
+    saranLow: 'memberikan pengingat lembut dan menyalurkan energi gerak Ananda pada aktivitas yang terstruktur' },
+  { id: 'KK', page: 1, no: '3', aspek: 'PSIKOMOTOR', color: '#A8D08D', rowspan: 0, showAspek: false,
+    title: 'Keterampilan / Keluwesan (KK)', desc: '(Kemampuan dalam menggunakan fisik / peralatan di sekitarnya)',
+    reflHigh: 'luwes dan terampil dalam menggunakan berbagai peralatan belajar maupun alat bantu di sekitarnya',
+    reflMid: 'mampu menggunakan perlengkapan belajar dan peralatan di sekitarnya dengan cukup luwes',
+    saranLow: 'membiasakan Ananda menggunakan peralatan mandiri seperti merapikan alat tulis dan perlengkapan makan' },
+
+  { id: 'OT', page: 1, no: '4', aspek: 'SOSIAL', color: '#D581AB', rowspan: 3, showAspek: true,
+    title: 'Otoritas (OT)', desc: '(Kemampuan dalam mengikuti tata tertib / peraturan kelompok yang disepakati)',
+    reflHigh: 'disiplin dan konsisten mematuhi tata tertib serta kesepakatan kelas dengan penuh tanggung jawab',
+    reflMid: 'mampu mengikuti tata tertib dan peraturan kelompok yang telah disepakati bersama',
+    saranLow: 'membuat kesepakatan aturan sederhana di rumah secara konsisten untuk memperkuat kedisiplinan Ananda' },
+  { id: 'LD', page: 1, no: '4', aspek: 'SOSIAL', color: '#D581AB', rowspan: 0, showAspek: false,
+    title: 'Kepemimpinan (LD)', desc: '(Kemampuan mempengaruhi dan mengarahkan oranglain)',
+    reflHigh: 'memiliki jiwa kepemimpinan yang menonjol serta mampu mengarahkan teman-temannya secara positif',
+    reflMid: 'mulai berani mengambil peran dan mengarahkan teman dalam kegiatan kelompok',
+    saranLow: 'memberikan kesempatan kepada Ananda untuk memimpin kegiatan sederhana di rumah, seperti memimpin doa bersama atau mengatur tugas kecil dalam keluarga dengan suara yang jelas dan percaya diri' },
+  { id: 'AT', page: 1, no: '4', aspek: 'SOSIAL', color: '#D581AB', rowspan: 0, showAspek: false,
+    title: 'Altruisme (AT)', desc: '(Memiliki kepedulian untuk membantu secara tulus)',
+    reflHigh: 'ringan tangan dan tulus membantu teman maupun guru tanpa diminta',
+    reflMid: 'menunjukkan kepedulian yang baik untuk membantu teman yang membutuhkan',
+    saranLow: 'melibatkan Ananda dalam kegiatan tolong-menolong di rumah agar kepekaan sosialnya semakin terasah' },
+
+  // HALAMAN 2 (Row 18 - 31)
+  { id: 'KO', page: 2, no: '', aspek: '', color: '#D581AB', rowspan: 1, showAspek: true,
+    title: 'Komunikasi (KO)', desc: '(Kemampuan menyampaikan ide dan gagasan kepada orang lain sampai paham)',
+    reflHigh: 'mampu menyampaikan ide, gagasan, dan pendapat secara runtut, jelas, serta mudah dipahami orang lain',
+    reflMid: 'mampu mengomunikasikan ide dan pendapatnya dengan baik kepada guru maupun teman',
+    saranLow: 'sering mengajak Ananda bercerita tentang pengalamannya sehari-hari agar keberanian dan kelancaran komunikasinya semakin berkembang' },
+
+  { id: 'AQ', page: 2, no: '5', aspek: 'ISLAMIC LITERACY', color: '#D5DCE4', rowspan: 3, showAspek: true,
+    title: 'Kecintaan kepada Al Qur’an (AQ)', desc: '(Menunjukan sikap & perilaku yang mencintai Al Qur’an)',
+    reflHigh: 'menunjukkan kecintaan dan kesungguhan yang sangat baik dalam membaca serta menghafal Al-Qur’an',
+    reflMid: 'konsisten mengikuti kegiatan hafalan surat-surat pendek dan doa sehari-hari dengan perkembangan yang baik',
+    saranLow: 'sering mengajak Ananda muroja’ah hafalan surat-surat pendek serta doa sehari-hari di rumah agar hafalannya semakin kuat' },
+  { id: 'AK', page: 2, no: '5', aspek: 'ISLAMIC LITERACY', color: '#D5DCE4', rowspan: 0, showAspek: false,
+    title: 'Akhlak Terpuji (AK)', desc: '(Menunjukkan kesediaan untuk menunjukkan akhlak yang terpuji)',
+    reflHigh: 'senantiasa menampilkan akhlak terpuji, santun bertutur kata, dan hormat kepada guru serta teman',
+    reflMid: 'menunjukkan sikap santun dan akhlak terpuji dalam keseharian di lingkungan sekolah',
+    saranLow: 'memberikan keteladanan dan pembiasaan adab sopan santun dalam interaksi harian bersama keluarga' },
+  { id: 'IB', page: 2, no: '5', aspek: 'ISLAMIC LITERACY', color: '#D5DCE4', rowspan: 0, showAspek: false,
+    title: 'Semangat Beribadah (IB)', desc: '(Menunjukkan antusiasme dan semangat dalam beribadah & berdoa)',
+    reflHigh: 'sangat antusias, tertib, dan khusyuk dalam mengikuti kegiatan ibadah serta berdoa bersama',
+    reflMid: 'menunjukkan semangat dalam beribadah dan berdoa sehari-hari di sekolah',
+    saranLow: 'mendampingi dan membiasakan Ananda menjaga ketenangan serta kekhusyukan saat melaksanakan shalat dan berdoa' },
+
+  { id: 'KD', page: 2, no: '6', aspek: 'BILINGUAL', color: '#D06B4C', rowspan: 2, showAspek: true,
+    title: 'Kepercayaan Diri (KD)', desc: '(Menunjukkan kepercayaan diri untuk menggunakan dwi-bahasa dalam keseharian)',
+    reflHigh: 'sangat percaya diri mempraktikkan kosakata dan ungkapan dwi-bahasa dalam percakapan sehari-hari',
+    reflMid: 'menunjukkan peningkatan rasa percaya diri dalam menggunakan ungkapan dwi-bahasa di kelas',
+    saranLow: 'membiasakan penggunaan kosakata bahasa Inggris sederhana di rumah agar Ananda semakin percaya diri' },
+  { id: 'SB', page: 2, no: '6', aspek: 'BILINGUAL', color: '#D06B4C', rowspan: 0, showAspek: false,
+    title: 'Semangat Belajar (SB)', desc: '(Menunjukkan semangat mempelajari hal baru terkait dengan aktivitas dwi-bahasa)',
+    reflHigh: 'sangat antusias mempelajari kosakata serta aktivitas baru dalam pembelajaran dwi-bahasa',
+    reflMid: 'menunjukkan semangat belajar yang baik pada setiap aktivitas dwi-bahasa',
+    saranLow: 'mengenalkan lagu, buku cerita, atau permainan edukatif dwi-bahasa yang menyenangkan di rumah' },
+
+  { id: 'UQ', page: 2, no: '7', aspek: 'TALENTS', color: '#18A5A8', rowspan: 2, showAspek: true,
+    title: 'Keunikan (UQ)', desc: '(Memiliki kekhasan secara pribadi yang positif dan mewarnai lingkungan)',
+    reflHigh: 'memiliki karakter unik yang positif dan mampu memberi warna keceriaan bagi lingkungan kelas',
+    reflMid: 'menunjukkan kekhasan pribadi yang positif dalam berinteraksi dengan lingkungan sekitar',
+    saranLow: 'mengapresiasi karakter unik dan kelebihan pribadi Ananda agar tumbuh rasa bangga terhadap dirinya' },
+  { id: 'IN', page: 2, no: '7', aspek: 'TALENTS', color: '#18A5A8', rowspan: 0, showAspek: false,
+    title: 'Ketertarikan / Hobi (IN)', desc: 'Telah memiliki ketertarikan / hobi yang positif',
+    reflHigh: 'telah menemukan dan menekuni minat serta hobi positif dengan sangat antusias',
+    reflMid: 'menunjukkan ketertarikan pada aktivitas dan hobi yang positif di sekolah',
+    saranLow: 'memfasilitasi beragam aktivitas positif agar Ananda dapat menemukan dan mengembangkan minat bakatnya' },
+
+  { id: 'EX', page: 2, no: '8', aspek: 'EXPERIENCE', color: '#C5E0B3', rowspan: 3, showAspek: true,
+    title: 'Eksplorasi (EX)', desc: '(Menunjukkan ketertarikan untuk mencoba hal baru)',
+    reflHigh: 'memiliki rasa ingin tahu tinggi dan keberanian untuk mengeksplorasi berbagai pengalaman baru',
+    reflMid: 'menunjukkan ketertarikan yang baik untuk mencoba hal-hal baru dalam kegiatan belajar',
+    saranLow: 'mengajak Ananda mencoba pengalaman baru di lingkungan sekitar untuk menumbuhkan rasa ingin tahunya' },
+  { id: 'OB', page: 2, no: '8', aspek: 'EXPERIENCE', color: '#C5E0B3', rowspan: 0, showAspek: false,
+    title: 'Observatif (OB)', desc: '(Menujukkan kejelian saat mengobservasi / mengamati sebuah peristiwa)',
+    reflHigh: 'sangat jeli dan cermat dalam mengamati detail peristiwa maupun objek pembelajaran',
+    reflMid: 'mampu mengamati peristiwa di sekitarnya dengan cukup cermat',
+    saranLow: 'melatih kejelian Ananda dengan mengamati benda atau peristiwa alam di sekitar rumah lalu menceritakannya' },
+  { id: 'RE_EXP', page: 2, no: '8', aspek: 'EXPERIENCE', color: '#C5E0B3', rowspan: 0, showAspek: false,
+    title: 'Refleksi (RE)', desc: '(memiliki kemampuan untuk mengambil kesimpulan dari sebuah kejadian)',
+    reflHigh: 'mampu menarik kesimpulan dan pelajaran bermakna dari setiap kejadian yang dialaminya',
+    reflMid: 'mampu menyimpulkan pengalaman belajar sederhana dengan bimbingan guru',
+    saranLow: 'membiasakan tanya jawab singkat sebelum tidur tentang pelajaran baik yang didapat Ananda hari itu' },
+
+  { id: 'SO', page: 2, no: '9', aspek: 'INKLUSIVITAS', color: '#FF5050', rowspan: 3, showAspek: true,
+    title: 'Solidaritas (SO)', desc: 'Memiliki kepedulian terhadap teman yang membutuhkan bantuan, tak segan berbagi',
+    reflHigh: 'memiliki solidaritas tinggi, gemar berbagi, dan sigap membantu teman yang membutuhkan',
+    reflMid: 'menunjukkan sikap peduli dan kesediaan berbagi dengan teman di kelas',
+    saranLow: 'membiasakan budaya berbagi dengan saudara maupun teman bermain di lingkungan rumah' },
+  { id: 'FA', page: 2, no: '9', aspek: 'INKLUSIVITAS', color: '#FF5050', rowspan: 0, showAspek: false,
+    title: 'Keadilan (FA)', desc: '(Memperlakukan teman dengan adil tanpa membeda-bedakan)',
+    reflHigh: 'bersikap adil dan mau berteman akrab dengan siapa saja tanpa membeda-bedakan',
+    reflMid: 'mampu bersikap adil dan bermain bersama teman secara harmonis',
+    saranLow: 'menanamkan nilai kesetaraan dan sikap adil saat bermain berkelompok di rumah' },
+  { id: 'PH', page: 2, no: '9', aspek: 'INKLUSIVITAS', color: '#FF5050', rowspan: 0, showAspek: false,
+    title: 'Penghormatan (PH)', desc: 'Respek terhadap orang lain, tidak melakukan bullying / shaming atas kekurangan teman',
+    reflHigh: 'menunjukkan sikap saling menghormati yang sangat baik serta menjaga ucapan dan tindakan kepada teman',
+    reflMid: 'menghargai teman dengan baik dan menjaga pergaulan yang positif di sekolah',
+    saranLow: 'terus mengingatkan pentingnya menghargai perbedaan dan bertutur kata yang baik kepada sesama' }
+];
+
+const GRADES = ['Exceptional', 'A', 'B', 'C', 'Defisit'];
+
+const ADIBA_SCORES = {
+  RP: 'B', PI: 'A', RM: 'A', PM: 'B', KR: 'B', KI: 'B',
+  EM: 'B', SH: 'B', MO: 'B', KS: 'A', KT: 'B',
+  MK: 'B', MH: 'A', RE_PSI: 'B', KK: 'B',
+  OT: 'B', LD: 'C', AT: 'B',
+  KO: 'C',
+  AQ: 'B', AK: 'B', IB: 'B',
+  KD: 'B', SB: 'B',
+  UQ: 'B', IN: 'B',
+  EX: 'B', OB: 'B', RE_EXP: 'B',
+  SO: 'B', FA: 'B', PH: 'B'
+};
+
+function createDefaultScores() {
+  const obj = {};
+  INDICATORS.forEach(ind => obj[ind.id] = 'B');
+  return obj;
+}
+
+// ================= STATE MANAGEMENT =================
+const STORAGE_KEY = 'rapor_triwulan_kk1_v3';
+const ROMAN_TRIWULAN = ['I', 'II', 'III', 'IV'];
+
+function makeStudentEntry(idx, isSampleFirst = false) {
+  const numStr = String(idx + 1).padStart(2, '0');
+  if (isSampleFirst && idx === 0) {
+    return {
+      name: 'ADIBA SHAKILA RAHMANIA',
+      nis: '202560001',
+      classOverride: '',
+      scores: { ...ADIBA_SCORES },
+      refleksi: '',
+      saran: ''
+    };
+  }
+  return {
+    name: `NAMA SISWA ${numStr}`,
+    nis: `2025600${numStr}`,
+    classOverride: '',
+    scores: createDefaultScores(),
+    refleksi: '',
+    saran: ''
+  };
+}
+
+function createInitialStudents(count = 21) {
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    list.push(makeStudentEntry(i, true));
+  }
+  list.forEach((st) => {
+    const gen = buildNarrativeForStudent(st);
+    st.refleksi = gen.refleksi;
+    st.saran = gen.saran;
+  });
+  return list;
+}
+
+function cloneStudentsData(studentsArr) {
+  return JSON.parse(JSON.stringify(studentsArr));
+}
+
+let appState = {
+  activeTriwulan: 'II',
+  config: {
+    title: 'LAPORAN PERKEMBANGAN SISWA TRIWULAN II',
+    school: 'SD KHALIMUL KHASAN 1 BILINGUAL SCHOOL',
+    year: 'TAHUN AJARAN 2026/2027',
+    className: '2 (Dua) - Al-Razi',
+    date: 'Kalibening, 19 Desember 2026',
+    principal: 'Rina Shanty Pratiwi, S.Pd',
+    principalNiy: 'NIY. 91050107202022',
+    teacher: 'Rizky Wijayanto, S.Pd., Gr.',
+    teacherNiy: 'NIY. 94102606262064',
+    kopImage: EMBEDDED_KOP_IMAGE,
+    driveScriptUrl: 'api_rapor.php',
+    geminiApiKey: ''
+  },
+  activeIndex: 0,
+  students: [],
+  triwulanData: {
+    I: null,
+    II: null,
+    III: null,
+    IV: null
+  }
+};
+
+function ensureTriwulanStructure() {
+  if (!appState.activeTriwulan || !ROMAN_TRIWULAN.includes(appState.activeTriwulan)) {
+    appState.activeTriwulan = 'II';
+  }
+  if (!appState.triwulanData) {
+    appState.triwulanData = { I: null, II: null, III: null, IV: null };
+  }
+  if (!Array.isArray(appState.students) || appState.students.length === 0) {
+    appState.students = createInitialStudents(21);
+  }
+  appState.students.forEach((st) => {
+    if (!st.scores) st.scores = createDefaultScores();
+    if (!st.refleksi || !st.saran) {
+      const gen = buildNarrativeForStudent(st);
+      st.refleksi = st.refleksi || gen.refleksi;
+      st.saran = st.saran || gen.saran;
+    }
+  });
+  if (!appState.triwulanData[appState.activeTriwulan]) {
+    appState.triwulanData[appState.activeTriwulan] = cloneStudentsData(appState.students);
+  }
+  if (typeof appState.activeIndex !== 'number' || appState.activeIndex < 0 || appState.activeIndex >= appState.students.length) {
+    appState.activeIndex = 0;
+  }
+}
+
+function syncCurrentToTriwulanStore() {
+  if (!appState.triwulanData) appState.triwulanData = { I: null, II: null, III: null, IV: null };
+  appState.triwulanData[appState.activeTriwulan] = cloneStudentsData(appState.students);
+}
+
+function handleTriwulanChange() {
+  const selectEl = document.getElementById('cfgTriwulan');
+  if (!selectEl) return;
+  const nextTw = selectEl.value;
+
+  // Simpan snapshot triwulan aktif saat ini terlebih dahulu
+  syncCurrentToTriwulanStore();
+
+  appState.activeTriwulan = nextTw;
+  appState.config.title = `LAPORAN PERKEMBANGAN SISWA TRIWULAN ${nextTw}`;
+
+  if (Array.isArray(appState.triwulanData[nextTw]) && appState.triwulanData[nextTw].length > 0) {
+    appState.students = cloneStudentsData(appState.triwulanData[nextTw]);
+  } else {
+    // Salin daftar & identitas siswa dari triwulan sebelumnya dengan nilai default baru
+    const baseStudents = cloneStudentsData(appState.students);
+    baseStudents.forEach((st) => {
+      st.scores = createDefaultScores();
+      const gen = buildNarrativeForStudent(st);
+      st.refleksi = gen.refleksi;
+      st.saran = gen.saran;
+    });
+    appState.students = baseStudents;
+    appState.triwulanData[nextTw] = cloneStudentsData(baseStudents);
+  }
+
+  if (appState.activeIndex >= appState.students.length) {
+    appState.activeIndex = 0;
+  }
+
+  saveState();
+  renderAll();
+}
+
+function addNewStudent() {
+  const nextNumber = appState.students.length + 1;
+  const numStr = String(nextNumber).padStart(2, '0');
+  const newStudent = {
+    name: `NAMA SISWA ${numStr}`,
+    nis: `2025600${numStr}`,
+    classOverride: '',
+    scores: createDefaultScores(),
+    refleksi: '',
+    saran: ''
+  };
+  const gen = buildNarrativeForStudent(newStudent);
+  newStudent.refleksi = gen.refleksi;
+  newStudent.saran = gen.saran;
+
+  appState.students.push(newStudent);
+  appState.activeIndex = appState.students.length - 1;
+  syncCurrentToTriwulanStore();
+  saveState();
+
+  const searchInput = document.getElementById('studentSearchInput');
+  const searchWrap = document.getElementById('studentSearchWrap');
+  if (searchInput) searchInput.value = '';
+  if (searchWrap) searchWrap.classList.remove('has-value');
+
+  renderAll();
+
+  const activeItem = document.querySelector('#studentList .student-item.active');
+  if (activeItem) activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function deleteSelectedStudent() {
+  if (!Array.isArray(appState.students) || appState.students.length <= 1) {
+    alert('Minimal harus ada 1 siswa dalam daftar.');
+    return;
+  }
+  const idx = appState.activeIndex;
+  const target = appState.students[idx];
+  const label = target ? `${idx + 1}. ${target.name}` : 'siswa terpilih';
+  if (!confirm(`Hapus ${label} dari daftar siswa pada Triwulan ${appState.activeTriwulan}?`)) {
+    return;
+  }
+  appState.students.splice(idx, 1);
+  if (appState.activeIndex >= appState.students.length) {
+    appState.activeIndex = appState.students.length - 1;
+  }
+  syncCurrentToTriwulanStore();
+  saveState();
+  renderAll();
+}
+
+// ================= EXPORT & IMPORT CSV DATA SISWA =================
+function exportStudentsCSV() {
+  const header = ['No', 'Nama Siswa', 'NIS', 'Kelas'];
+  const rows = appState.students.map((st, idx) => {
+    const nama = `"${String(st.name || '').replace(/"/g, '""')}"`;
+    const nis = `"${String(st.nis || '').replace(/"/g, '""')}"`;
+    const kls = `"${String(st.classOverride || '').replace(/"/g, '""')}"`;
+    return [idx + 1, nama, nis, kls].join(',');
+  });
+  const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeClass = (appState.config.className || 'Kelas').replace(/[^a-zA-Z0-9]/g, '_');
+  a.href = url;
+  a.download = `Data_Siswa_Triwulan_${appState.activeTriwulan}_${safeClass}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function parseCSVLine(line, delimiter) {
+  const result = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function importStudentsCSV(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        alert('File CSV kosong.');
+        return;
+      }
+
+      const firstLine = lines[0];
+      const delimiter = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
+
+      const rows = lines.map(l => parseCSVLine(l, delimiter));
+      let startIdx = 0;
+      if (rows[0].some(col => /nama/i.test(col))) {
+        startIdx = 1;
+      }
+
+      const existingByNis = new Map();
+      appState.students.forEach(st => {
+        if (st.nis) existingByNis.set(String(st.nis).trim(), st);
+      });
+
+      const imported = [];
+      for (let i = startIdx; i < rows.length; i++) {
+        const cols = rows[i];
+        if (!cols || cols.length === 0) continue;
+
+        let name = '';
+        let nis = '';
+        let classOverride = '';
+
+        if (cols.length >= 3 && /^\d+$/.test(cols[0])) {
+          name = cols[1] || '';
+          nis = cols[2] || '';
+          classOverride = cols[3] || '';
+        } else {
+          name = cols[0] || '';
+          nis = cols[1] || '';
+          classOverride = cols[2] || '';
+        }
+
+        if (!name && !nis) continue;
+
+        const existing = nis ? existingByNis.get(String(nis).trim()) : null;
+        if (existing) {
+          existing.name = name || existing.name;
+          existing.classOverride = classOverride;
+          imported.push(existing);
+        } else {
+          const newSt = {
+            name: name || `NAMA SISWA ${String(imported.length + 1).padStart(2, '0')}`,
+            nis: nis || `2025600${String(imported.length + 1).padStart(2, '0')}`,
+            classOverride: classOverride || '',
+            scores: createDefaultScores(),
+            refleksi: '',
+            saran: ''
+          };
+          const gen = buildNarrativeForStudent(newSt);
+          newSt.refleksi = gen.refleksi;
+          newSt.saran = gen.saran;
+          imported.push(newSt);
+        }
+      }
+
+      if (imported.length === 0) {
+        alert('Tidak ada data siswa yang valid ditemukan di file CSV.');
+        return;
+      }
+
+      if (!confirm(`Ditemukan ${imported.length} data siswa. Ganti daftar siswa saat ini di Triwulan ${appState.activeTriwulan}? (Nilai siswa dengan NIS yang sama tetap dipertahankan)`)) {
+        return;
+      }
+
+      appState.students = imported;
+      appState.activeIndex = 0;
+      syncCurrentToTriwulanStore();
+      saveState();
+      renderAll();
+      alert(`Berhasil mengimpor ${imported.length} data siswa!`);
+    } catch (err) {
+      console.error(err);
+      alert('Gagal membaca file CSV. Pastikan formatnya benar.');
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+        appState = parsed;
+        if (!appState.config.kopImage && EMBEDDED_KOP_IMAGE) {
+          appState.config.kopImage = EMBEDDED_KOP_IMAGE;
+        }
+        ensureTriwulanStructure();
+        return;
+      }
+    } catch (e) {}
+  }
+  appState.students = createInitialStudents(21);
+  ensureTriwulanStructure();
+  saveState();
+}
+
+function saveState() {
+  try {
+    syncCurrentToTriwulanStore();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.warn('Storage lokal penuh:', e);
+  }
+}
+
+// ================= GENERATOR DESKRIPSI OTOMATIS =================
+function buildNarrativeForStudent(student) {
+  const scores = student.scores;
+  const highItems = [];
+  const midItems = [];
+  const lowItems = [];
+
+  INDICATORS.forEach(ind => {
+    const val = scores[ind.id] || 'B';
+    if (val === 'Exceptional' || val === 'A') {
+      highItems.push(ind);
+    } else if (val === 'B') {
+      midItems.push(ind);
+    } else {
+      lowItems.push(ind);
+    }
+  });
+
+  const p1Parts = [];
+  if (highItems.length > 0) {
+    const topPhrases = highItems.slice(0, 4).map(x => x.reflHigh);
+    if (topPhrases.length === 1) {
+      p1Parts.push(`Ananda menunjukkan pencapaian yang sangat membanggakan karena ${topPhrases[0]}.`);
+    } else {
+      const last = topPhrases.pop();
+      p1Parts.push(`Ananda menunjukkan pencapaian yang sangat membanggakan, terutama dalam hal ${topPhrases.join(', ')}, serta ${last}.`);
+    }
+  } else {
+    p1Parts.push(`Ananda menunjukkan perkembangan yang baik dan konsisten dalam mengikuti berbagai tahapan pembelajaran selama triwulan ini.`);
+  }
+
+  const commOrCog = midItems.filter(x => ['KR', 'PI', 'KO', 'KD', 'SB'].includes(x.id)).slice(0, 2);
+  if (commOrCog.length > 0) {
+    p1Parts.push(`Selain itu, Ananda juga ${commOrCog.map(x => x.reflMid).join(' dan ')}. Kemampuan ini menjadi modal penting dalam membangun pemahaman serta kepercayaan diri Ananda di kelas.`);
+  }
+
+  const islHighOrMid = ['AQ', 'AK', 'IB'].map(id => INDICATORS.find(i => i.id === id));
+  const islStrong = islHighOrMid.filter(i => ['Exceptional', 'A', 'B'].includes(scores[i.id]));
+  const islNeed = islHighOrMid.filter(i => ['C', 'Defisit'].includes(scores[i.id]));
+
+  let p2 = '';
+  if (islStrong.length > 0) {
+    p2 += `Dalam kegiatan keagamaan dan pembiasaan karakter di sekolah, Ananda ${islStrong.map(i => i.reflMid).join(', serta ')}. `;
+  }
+  if (islNeed.length > 0) {
+    p2 += `Meski demikian, Ananda masih perlu meningkatkan pembiasaan agar lebih optimal dalam hal ${islNeed.map(i => i.title.split('(')[0].trim().toLowerCase()).join(' dan ')}.`;
+  } else {
+    p2 += `Sikap santun dan kepedulian terhadap teman di lingkungan sekolah turut mendukung terciptanya suasana belajar yang positif.`;
+  }
+
+  const expItems = ['EX', 'OB', 'IN', 'UQ'].map(id => INDICATORS.find(i => i.id === id));
+  const expTop = expItems.filter(i => ['Exceptional', 'A', 'B'].includes(scores[i.id])).slice(0, 2);
+  let p3 = `Di samping itu, Ananda ${expTop.length ? expTop.map(i => i.reflMid).join(' sekaligus ') : 'menunjukkan rasa ingin tahu yang positif dalam mengeksplorasi kegiatan kelas'}. Potensi positif tersebut diharapkan terus berkembang secara optimal pada triwulan berikutnya.`;
+
+  const refleksiText = [p1Parts.join(' '), p2.trim(), p3.trim()].join('\n');
+
+  let saranParagraphs = [];
+  if (lowItems.length > 0) {
+    const primarySaran = lowItems.slice(0, 3).map(item => {
+      return `Dukungan dari Ayah dan Bunda di rumah akan sangat membantu dalam ${item.saranLow}.`;
+    });
+    saranParagraphs.push('   ' + primarySaran.join(' '));
+
+    if (lowItems.length > 3) {
+      const extraSaran = lowItems.slice(3, 6).map(item => `Selain itu, orang tua juga dapat mendampingi Ananda untuk ${item.saranLow}.`);
+      saranParagraphs.push('   ' + extraSaran.join(' '));
+    }
+  } else {
+    saranParagraphs.push('   Dukungan serta apresiasi dari Ayah dan Bunda di rumah sangat diharapkan untuk mempertahankan konsistensi prestasi dan sikap positif Ananda. Ananda dapat terus diberikan tantangan kegiatan mandiri yang bermanfaat agar rasa percaya diri, kepemimpinan, serta tanggung jawabnya semakin terasah.');
+  }
+
+  saranParagraphs.push('   Mohon bimbingan Ayah dan Bunda di rumah untuk senantiasa mengajak Ananda muroja’ah hafalan surat-surat pendek serta doa sehari-hari agar hafalannya semakin kuat dan terjaga dengan baik.');
+
+  return {
+    refleksi: refleksiText,
+    saran: saranParagraphs.join('\n')
+  };
+}
+
+// ================= GENERATE REFLEKSI & SARAN DENGAN GEMINI AI =================
+async function generateNarrativeWithAI() {
+  const apiKey = (appState.config.geminiApiKey || '').trim();
+  if (!apiKey) {
+    alert('Silakan masukkan Gemini API Key terlebih dahulu di tab Pengaturan (panel kiri).');
+    switchSidebarTab('pengaturan');
+    setTimeout(() => document.getElementById('cfgGeminiKey')?.focus(), 80);
+    return;
+  }
+
+  const st = appState.students[appState.activeIndex];
+  const btn = document.getElementById('btnGenAI');
+  const originalText = btn ? btn.textContent : '✨ Generate AI';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Menyusun narasi...';
+  }
+
+  const grouped = { Exceptional: [], A: [], B: [], C: [], Defisit: [] };
+  INDICATORS.forEach(ind => {
+    const val = st.scores[ind.id] || 'B';
+    const label = `${ind.title.split('(')[0].trim()} (${ind.aspek || 'SOSIAL'})`;
+    if (grouped[val]) grouped[val].push(label);
+  });
+
+  const prompt = `Anda adalah guru kelas SD Bilingual School yang hangat, profesional, dan suportif.
+Buatkan "Refleksi" dan "Saran" rapor perkembangan siswa Triwulan ${appState.activeTriwulan} untuk siswa bernama "${st.name}" (kelas ${st.classOverride || appState.config.className}).
+
+Data penilaian indikator siswa:
+- Exceptional (sangat menonjol): ${grouped.Exceptional.join(', ') || '-'}
+- A (baik sekali): ${grouped.A.join(', ') || '-'}
+- B (baik / berkembang sesuai harapan): ${grouped.B.join(', ') || '-'}
+- C (perlu pendampingan): ${grouped.C.join(', ') || '-'}
+- Defisit (perlu perhatian khusus): ${grouped.Defisit.join(', ') || '-'}
+
+Ketentuan penulisan:
+1. Gunakan Bahasa Indonesia yang santun, alami, positif, dan spesifik menyebutkan aspek/indikator yang menonjol serta yang perlu didampingi.
+2. Bagian "refleksi": terdiri dari 3 paragraf singkat yang mengalir rapi.
+3. Bagian "saran": terdiri dari 2 paragraf singkat yang konkret dan praktis untuk orang tua (Ayah dan Bunda) di rumah, termasuk ajakan muroja'ah hafalan surat pendek & doa sehari-hari.
+4. Balas HANYA dalam format JSON valid tanpa markdown backtick seperti ini:
+{"refleksi": "isi refleksi...", "saran": "isi saran..."}`;
+
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.7,
+          responseMimeType: 'application/json'
+        }
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data?.error?.message || `HTTP ${response.status}`);
+    }
+
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = JSON.parse(rawText.replace(/^```json\s*|\s*```$/g, '').trim());
+
+    if (parsed.refleksi && parsed.saran) {
+      st.refleksi = parsed.refleksi.trim();
+      st.saran = parsed.saran.trim();
+      saveState();
+      document.getElementById('boxRefleksi').innerText = st.refleksi;
+      document.getElementById('boxSaran').innerText = st.saran;
+    } else {
+      throw new Error('Format respons AI tidak sesuai.');
+    }
+  } catch (err) {
+    console.error(err);
+    alert(`Gagal membuat narasi AI: ${err.message}`);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  }
+}
+
+// ================= XAMPP LOCAL SERVER SYNC (MULTI-USER PC) =================
+let autoPollTimer = null;
+let lastKnownServerTime = '';
+let isSavingToServer = false;
+
+function getApiEndpoint() {
+  const inputVal = (document.getElementById('cfgDriveUrl')?.value || '').trim();
+  if (inputVal) return inputVal;
+  if (appState?.config?.driveScriptUrl) return appState.config.driveScriptUrl.trim();
+  return 'api_rapor.php';
+}
+
+function setDriveStatus(msg, isError = false) {
+  const el = document.getElementById('driveStatus');
+  if (el) {
+    el.textContent = msg;
+    el.title = msg;
+    el.style.color = isError ? '#dc2626' : '#0f766e';
+  }
+  const dots = [document.getElementById('navSyncDot'), document.getElementById('sidebarSyncDot')];
+  dots.forEach((dot) => {
+    if (!dot) return;
+    dot.classList.remove('busy', 'error');
+    dot.title = msg;
+    if (isError) {
+      dot.classList.add('error');
+    } else if (/Menyimpan|Memuat/.test(msg)) {
+      dot.classList.add('busy');
+    }
+  });
+}
+
+function updateDriveUrl() {
+  if (!appState.config) appState.config = {};
+  appState.config.driveScriptUrl = document.getElementById('cfgDriveUrl').value.trim();
+  saveState();
+}
+
+function applyServerState(serverState, keepActiveIndex = true) {
+  const prevIdx = appState.activeIndex || 0;
+  const currentEndpoint = getApiEndpoint();
+  appState = serverState;
+  if (!appState.config) appState.config = {};
+  appState.config.driveScriptUrl = currentEndpoint;
+  if (!appState.config.kopImage && EMBEDDED_KOP_IMAGE) {
+    appState.config.kopImage = EMBEDDED_KOP_IMAGE;
+  }
+  ensureTriwulanStructure();
+  if (keepActiveIndex && prevIdx >= 0 && prevIdx < appState.students.length) {
+    appState.activeIndex = prevIdx;
+  }
+  saveState();
+  renderAll();
+  document.getElementById('cfgDriveUrl').value = currentEndpoint;
+}
+
+async function syncToGoogleDrive(silent = false) {
+  const url = getApiEndpoint();
+  if (isSavingToServer) return;
+
+  try {
+    isSavingToServer = true;
+    syncCurrentToTriwulanStore();
+    if (!silent) {
+      setDriveStatus(`Status: Menyimpan data ${appState.students.length} siswa (Triwulan ${appState.activeTriwulan}) ke PC...`);
+    }
+    const payload = {
+      state: JSON.parse(JSON.stringify(appState)),
+      savedAt: new Date().toISOString()
+    };
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    if (!result.ok) {
+      throw new Error(result.error || 'Gagal menyimpan ke server XAMPP.');
+    }
+
+    if (result.updatedAt) lastKnownServerTime = result.updatedAt;
+    const waktu = new Date().toLocaleTimeString('id-ID');
+    setDriveStatus(`Status: Tersimpan di PC (${waktu})`);
+  } catch (err) {
+    console.error(err);
+    setDriveStatus(`Status: Gagal simpan — ${err.message} (Pastikan Apache XAMPP menyala)`, true);
+  } finally {
+    isSavingToServer = false;
+  }
+}
+
+async function loadFromGoogleDrive(isBackgroundPoll = false) {
+  const url = getApiEndpoint();
+  if (isSavingToServer) return;
+
+  const activeTag = document.activeElement ? document.activeElement.tagName : '';
+  const isEditingText = (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable);
+  if (isBackgroundPoll && isEditingText) return;
+
+  try {
+    if (!isBackgroundPoll) {
+      setDriveStatus('Status: Memuat data terbaru dari server XAMPP...');
+    }
+    const response = await fetch(`${url}?_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+    const result = await response.json();
+
+    if (!result.ok) {
+      throw new Error(result.error || 'Gagal memuat data dari server XAMPP.');
+    }
+
+    if (result.updatedAt && isBackgroundPoll && result.updatedAt === lastKnownServerTime) {
+      return;
+    }
+
+    if (result.data && Array.isArray(result.data.students) && result.data.students.length > 0) {
+      if (result.updatedAt) lastKnownServerTime = result.updatedAt;
+      applyServerState(result.data, true);
+      const waktu = new Date().toLocaleTimeString('id-ID');
+      setDriveStatus(`Status: Sinkron dengan PC (${waktu})`);
+    } else if (!isBackgroundPoll) {
+      setDriveStatus('Status: Belum ada file tersimpan di server PC. Klik "Simpan PC" untuk membuat data awal.');
+    }
+  } catch (err) {
+    console.error(err);
+    if (!isBackgroundPoll) {
+      setDriveStatus(`Status: Gagal muat — ${err.message} (Pastikan dibuka lewat http://localhost/...)`, true);
+    }
+  }
+}
+
+function toggleAutoPoll() {
+  const cb = document.getElementById('cfgAutoPoll');
+  if (autoPollTimer) {
+    clearInterval(autoPollTimer);
+    autoPollTimer = null;
+  }
+  if (cb && cb.checked) {
+    autoPollTimer = setInterval(() => {
+      loadFromGoogleDrive(true);
+    }, 5000);
+  }
+}
+
+// ================= RENDERING UI & RAPOR =================
+function renderKop() {
+  const html = appState.config.kopImage
+    ? `<img src="${appState.config.kopImage}" alt="Kop Surat Sekolah">`
+    : `<div class="kop-fallback">
+        <div class="kop-left">
+          <div class="kop-shield">
+            <div>KHALIMUL KHASAN</div>
+            <div style="font-size:5.5px; margin:2px 0;">BILINGUAL SCHOOL</div>
+            <div style="font-size:14px;">📖</div>
+            <div style="font-size:5px; margin-top:2px;">THE REAL QUALIFIED SCHOOL</div>
+          </div>
+          <div class="kop-text-main">
+            <div class="kop-yayasan">YAYASAN KHALIMUL KHASAN</div>
+            <div class="kop-sd">SD KHALIMUL KHASAN 1<br>BILINGUAL SCHOOL</div>
+          </div>
+        </div>
+        <div class="kop-contact">
+          <div>📞 081-233-400-070</div>
+          <div>📍 Jl. Raya Kalibening, Ds. Majatengah, RT 02/01</div>
+        </div>
+      </div>`;
+
+  document.getElementById('kopPage1').innerHTML = html;
+}
+
+function renderTables() {
+  const tbody1 = document.getElementById('tbodyPage1');
+  const tbody2 = document.getElementById('tbodyPage2');
+  tbody1.innerHTML = '';
+  tbody2.innerHTML = '';
+
+  const student = appState.students[appState.activeIndex];
+
+  INDICATORS.forEach(ind => {
+    const tr = document.createElement('tr');
+
+    if (ind.showAspek) {
+      const tdNo = document.createElement('td');
+      tdNo.className = 'col-no';
+      tdNo.style.backgroundColor = ind.color;
+      if (ind.rowspan > 1) tdNo.rowSpan = ind.rowspan;
+      tdNo.textContent = ind.no;
+      tr.appendChild(tdNo);
+
+      const tdAspek = document.createElement('td');
+      tdAspek.className = 'col-aspek';
+      tdAspek.style.backgroundColor = ind.color;
+      if (ind.rowspan > 1) tdAspek.rowSpan = ind.rowspan;
+      tdAspek.textContent = ind.aspek;
+      tr.appendChild(tdAspek);
+    }
+
+    const tdInd = document.createElement('td');
+    tdInd.className = 'col-indikator';
+    tdInd.style.backgroundColor = ind.color;
+    tdInd.innerHTML = `<div class="ind-title">${ind.title}</div><div class="ind-desc">${ind.desc}</div>`;
+    tr.appendChild(tdInd);
+
+    const colClasses = ['col-exc', 'col-a', 'col-b', 'col-c', 'col-def'];
+    const currentGrade = student.scores[ind.id] || 'B';
+
+    GRADES.forEach((g, gIdx) => {
+      const tdG = document.createElement('td');
+      tdG.className = `grade-cell ${colClasses[gIdx]}`;
+      tdG.textContent = currentGrade === g ? '✓' : '';
+      tdG.title = `Klik untuk memberi nilai ${g} pada ${ind.title}`;
+      tdG.onclick = () => selectGrade(ind.id, g);
+      tr.appendChild(tdG);
+    });
+
+    if (ind.page === 1) {
+      tbody1.appendChild(tr);
+    } else {
+      tbody2.appendChild(tr);
+    }
+  });
+}
+
+function renderStudentListOnly() {
+  const listEl = document.getElementById('studentList');
+  if (!listEl) return;
+  const searchInput = document.getElementById('studentSearchInput');
+  const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+  listEl.innerHTML = '';
+  let renderedCount = 0;
+
+  appState.students.forEach((st, idx) => {
+    const nameStr = String(st.name || '');
+    const nisStr = String(st.nis || '');
+    if (query && !nameStr.toLowerCase().includes(query) && !nisStr.toLowerCase().includes(query)) {
+      return;
+    }
+
+    renderedCount++;
+    const div = document.createElement('div');
+    div.className = 'student-item' + (idx === appState.activeIndex ? ' active' : '');
+
+    const numEl = document.createElement('span');
+    numEl.className = 'student-num';
+    numEl.textContent = String(idx + 1);
+
+    const infoEl = document.createElement('div');
+    infoEl.className = 'student-info';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'student-name';
+    nameEl.textContent = nameStr || '(Tanpa Nama)';
+
+    const nisEl = document.createElement('span');
+    nisEl.className = 'student-badge';
+    nisEl.textContent = nisStr ? `NIS ${nisStr}` : 'NIS -';
+
+    infoEl.appendChild(nameEl);
+    infoEl.appendChild(nisEl);
+
+    const chevEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevEl.setAttribute('class', 'student-chevron');
+    chevEl.setAttribute('width', '14');
+    chevEl.setAttribute('height', '14');
+    chevEl.setAttribute('viewBox', '0 0 24 24');
+    chevEl.setAttribute('fill', 'none');
+    chevEl.setAttribute('stroke', 'currentColor');
+    chevEl.setAttribute('stroke-width', '2.2');
+    chevEl.setAttribute('stroke-linecap', 'round');
+    chevEl.setAttribute('stroke-linejoin', 'round');
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pathEl.setAttribute('d', 'm9 18 6-6-6-6');
+    chevEl.appendChild(pathEl);
+
+    div.appendChild(numEl);
+    div.appendChild(infoEl);
+    div.appendChild(chevEl);
+
+    div.onclick = () => {
+      appState.activeIndex = idx;
+      saveState();
+      renderAll();
+    };
+    listEl.appendChild(div);
+  });
+
+  if (renderedCount === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'student-empty';
+    empty.textContent = `Tidak ada siswa yang cocok dengan "${searchInput.value.trim()}".`;
+    listEl.appendChild(empty);
+  }
+}
+
+function renderSidebar() {
+  const cfg = appState.config;
+  const activeTw = appState.activeTriwulan || 'II';
+
+  const twSelect = document.getElementById('cfgTriwulan');
+  if (twSelect) twSelect.value = activeTw;
+
+  document.querySelectorAll('.tw-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.tw === activeTw);
+  });
+
+  const navTwEl = document.getElementById('navTwBadge');
+  if (navTwEl) navTwEl.textContent = `TW ${activeTw}`;
+
+  const countEl = document.getElementById('studentCountLabel');
+  if (countEl) countEl.textContent = String(appState.students.length);
+
+  document.getElementById('cfgDriveUrl').value = cfg.driveScriptUrl || 'api_rapor.php';
+  document.getElementById('cfgTitle').value = cfg.title;
+  document.getElementById('cfgSchool').value = cfg.school;
+  document.getElementById('cfgYear').value = cfg.year;
+  document.getElementById('cfgClass').value = cfg.className;
+  document.getElementById('cfgDate').value = cfg.date;
+  document.getElementById('cfgPrincipal').value = cfg.principal;
+  document.getElementById('cfgPrincipalNiy').value = cfg.principalNiy;
+  document.getElementById('cfgTeacher').value = cfg.teacher;
+  document.getElementById('cfgTeacherNiy').value = cfg.teacherNiy;
+  const geminiEl = document.getElementById('cfgGeminiKey');
+  if (geminiEl) geminiEl.value = cfg.geminiApiKey || '';
+
+  renderStudentListOnly();
+}
+
+function renderHeaderAndFooter() {
+  const cfg = appState.config;
+  const st = appState.students[appState.activeIndex];
+
+  document.getElementById('viewTitle').textContent = cfg.title;
+  document.getElementById('viewSchool').textContent = cfg.school;
+  document.getElementById('viewYear').textContent = cfg.year;
+
+  document.getElementById('inputStudentName').value = st.name;
+  document.getElementById('inputStudentNis').value = st.nis;
+  document.getElementById('inputStudentClass').value = st.classOverride || cfg.className;
+
+  document.getElementById('viewDate').textContent = cfg.date;
+  document.getElementById('viewPrincipal').textContent = cfg.principal;
+  document.getElementById('viewPrincipalNiy').textContent = cfg.principalNiy;
+  document.getElementById('viewTeacher').textContent = cfg.teacher;
+  document.getElementById('viewTeacherNiy').textContent = cfg.teacherNiy;
+
+  document.getElementById('boxRefleksi').innerText = st.refleksi;
+  document.getElementById('boxSaran').innerText = st.saran;
+}
+
+function renderAll() {
+  renderKop();
+  renderSidebar();
+  renderHeaderAndFooter();
+  renderTables();
+}
+
+// ================= EVENT HANDLERS =================
+function selectGrade(indId, grade) {
+  const st = appState.students[appState.activeIndex];
+  st.scores[indId] = grade;
+
+  const gen = buildNarrativeForStudent(st);
+  st.refleksi = gen.refleksi;
+  st.saran = gen.saran;
+
+  saveState();
+  renderTables();
+  document.getElementById('boxRefleksi').innerText = st.refleksi;
+  document.getElementById('boxSaran').innerText = st.saran;
+}
+
+function regenerateNarrative() {
+  const st = appState.students[appState.activeIndex];
+  const gen = buildNarrativeForStudent(st);
+  st.refleksi = gen.refleksi;
+  st.saran = gen.saran;
+  saveState();
+  document.getElementById('boxRefleksi').innerText = st.refleksi;
+  document.getElementById('boxSaran').innerText = st.saran;
+}
+
+function saveManualNarrative() {
+  const st = appState.students[appState.activeIndex];
+  st.refleksi = document.getElementById('boxRefleksi').innerText;
+  st.saran = document.getElementById('boxSaran').innerText;
+  saveState();
+}
+
+function updateGlobalConfig() {
+  appState.config.title = document.getElementById('cfgTitle').value;
+  appState.config.school = document.getElementById('cfgSchool').value;
+  appState.config.year = document.getElementById('cfgYear').value;
+  appState.config.className = document.getElementById('cfgClass').value;
+  appState.config.date = document.getElementById('cfgDate').value;
+  appState.config.principal = document.getElementById('cfgPrincipal').value;
+  appState.config.principalNiy = document.getElementById('cfgPrincipalNiy').value;
+  appState.config.teacher = document.getElementById('cfgTeacher').value;
+  appState.config.teacherNiy = document.getElementById('cfgTeacherNiy').value;
+  const geminiEl = document.getElementById('cfgGeminiKey');
+  if (geminiEl) appState.config.geminiApiKey = geminiEl.value.trim();
+  saveState();
+  renderHeaderAndFooter();
+}
+
+function updateStudentMeta() {
+  const st = appState.students[appState.activeIndex];
+  st.name = document.getElementById('inputStudentName').value;
+  st.nis = document.getElementById('inputStudentNis').value;
+  saveState();
+  renderStudentListOnly();
+}
+
+function updateStudentClassOverride() {
+  const st = appState.students[appState.activeIndex];
+  const val = document.getElementById('inputStudentClass').value;
+  st.classOverride = (val === appState.config.className) ? '' : val;
+  saveState();
+}
+
+function handleKopUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    appState.config.kopImage = e.target.result;
+    saveState();
+    renderKop();
+  };
+  reader.readAsDataURL(file);
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Data_Rapor_Triwulan_${appState.config.className.replace(/[^a-zA-Z0-9]/g, '_')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.students)) {
+        appState = parsed;
+        saveState();
+        renderAll();
+        alert('Data berhasil dipulihkan!');
+      }
+    } catch (err) {
+      alert('Format file JSON tidak valid.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+
+function openParentPortal() {
+  const stIdx = typeof appState?.activeIndex === 'number' ? appState.activeIndex : 0;
+  const tw = appState?.activeTriwulan || 'II';
+  const st = appState?.students?.[stIdx];
+  const nisParam = st && st.nis ? `&nis=${encodeURIComponent(st.nis)}` : '';
+  const url = `portal_orang_tua.html?tw=${encodeURIComponent(tw)}&idx=${stIdx}${nisParam}`;
+  window.open(url, '_blank');
+}
+
+loadState();
+restoreSidebarTab();
+renderAll();
+toggleAutoPoll();
+loadFromGoogleDrive(true);
+</script>
+</body>
+</html>
